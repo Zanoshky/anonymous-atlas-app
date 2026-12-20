@@ -62,7 +62,8 @@ const net=document.getElementById('net');
 function probe(u,label){const i=new Image();i.onload=()=>{net.innerHTML+='<div>'+label+': LOADED</div>'};i.onerror=()=>{net.innerHTML+='<div>'+label+': blocked or failed</div>'};i.src=u+'?'+Date.now()}
 probe('https://pagead2.googlesyndication.com/pagead/1x1.gif','googlesyndication');
 probe('https://www.google-analytics.com/collect','google-analytics');
-probe('https://example.com/favicon.ico','example.com (control)');
+probe('https://zanoshky.github.io/anonymous-atlas-app/img/icon-192.png','own image (control, must load)');
 document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('fileout').textContent=f?f.name+' '+f.size+' bytes':'none'});
-setTimeout(()=>{sum.innerHTML='<span>checks</span><span class="'+(fails?'no':'ok')+'">'+(total-fails)+' of '+total+(fails?' ('+fails+' failed)':' pass')+'</span>';document.title='probe '+fails+' failed'},300);
+setTimeout(()=>{const w1=document.getElementById('w1'),w2=document.getElementById('w2'),ad=document.getElementById('div-gpt-ad-1');row('ad box 1 space collapsed',getComputedStyle(w1).display==='none'||w1.offsetHeight<10,true);row('real text next to ad stays',w2.offsetParent!==null&&/must stay/.test(w2.innerText),true);row('gpt ad box hidden',ad.offsetHeight===0,true);},2500);
+setTimeout(()=>{sum.innerHTML='<span>checks</span><span class="'+(fails?'no':'ok')+'">'+(total-fails)+' of '+total+(fails?' ('+fails+' failed)':' pass')+'</span>';document.title='probe '+fails+' failed'},3200);
 </script></body></html>
