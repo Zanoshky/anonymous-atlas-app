@@ -149,25 +149,35 @@ g += card('Unique defense (optional, paid)', '<p>Without it, every site sees the
     'In Site controls, the switch <b>Fingerprint noise</b> turns the unique look off for one site. Turn it off if a date picker or a drawing tool looks wrong.',
     'The language and the screen density stay real, because the web page and its request headers must agree.']) + '<p>The subscription renews every month and you cancel it in Google Play. The one time purchase is yours for good. Tap <b>Restore purchase</b> on a new phone. It is not Tor and it cannot make you anonymous.</p>', 'unique')
 g += card('Tabs and bookmarks', dots([
-    'Tap <b>Tabs</b> to see every tab. Tap a tab to open it. Tap the cross to close it. Tap <b>New tab</b> to add one. You can keep 12 tabs.',
-    'Open More, then <b>Add bookmark</b> on an https page. Open More, then <b>Bookmarks</b> to see them. Tap the bin to remove one.',
+    'Open the menu (three dots at the top right), then <b>Tabs</b>, to see every tab. Tap a tab to open it. Tap the cross to close it. Tap <b>New tab</b> to add one. You can keep 12 tabs.',
+    'Open the menu, then <b>Add bookmark</b> on an https page. Open the menu, then <b>Bookmarks</b> to see them. Tap the bin to remove one.',
     'Open tabs and bookmarks are kept on your phone, sealed with the Android Keystore. The private session keeps neither.']), 'tabs')
 g += card('Private session', steps([
-    'Tap <b>Private</b> in the bar at the bottom. A tinted bar shows that you are in a private session.',
+    'Open the menu, then <b>Private session</b>. A tinted bar shows that you are in a private session.',
     'Browse. It has its own tabs, cookies and storage. It keeps no bookmarks and no saved tabs. Downloads are off.',
-    'Tap <b>Erase</b> in the bar at the bottom, then <b>Erase private session</b>. It closes every private tab and removes cookies, storage and cache.']) + '<p>Deletion can finish a moment later. The private session does not promise that no trace is left.</p>', 'private')
+    'Tap the grey bin at the top left. One tap destroys the session: it closes every private tab and removes cookies, storage and cache.']) + '<p>Deletion can finish a moment later. The private session does not promise that no trace is left.</p>', 'private')
 g += card('Settings', '<table><thead><tr><th>Row</th><th>What it does</th></tr></thead><tbody>' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in [
     ('Look', 'Follow the phone, Light, Dark or Black'),
     ('Language', 'Opens the Android page for the app language (Android 13 and newer)'),
     ('Strict mode', 'What strict mode does, and the three things that are never available'),
     ('Search engine', 'DuckDuckGo, Startpage, Brave Search, Mojeek or Ecosia'),
-    ('Filters', 'How many hosts are blocked'),
+    ('Filters', 'See the built in hosts, block your own, allow one that breaks a page'),
+    ('Cookie notices', 'Reject all (default), hide only, or leave alone. The same switch hides open the app prompts'),
+    ('Unique defense (paid)', 'A different look on every site'),
+    ('Tor through Orbot (paid)', 'A guided setup that sends every page through Tor'),
     ('Safe Browsing', 'Turn Google Safe Browsing on or off'),
     ('Private session', 'What the private session keeps and removes, and a key to open one'),
     ('WebView check', 'The WebView provider, its version, and whether it is new enough'),
     ('Privacy', 'The promises, every permission and what is outside our control'),
     ('Help', 'This guide, the bug report form and the privacy policy'),
     ('About Anonymous Atlas', 'Version, a coffee link and credits')]) + '</tbody></table>', 'settings')
+g += card('Tor through Orbot', steps([
+    'Open <b>Settings</b>, then <b>Tor through Orbot</b>. The page lists four steps and ticks each one that the phone can read.',
+    '<b>Install Orbot</b>, the free Tor app from The Tor Project (Google Play or F-Droid). The key opens its store page.',
+    '<b>Start Orbot</b>. Open it and press Start. Use its normal mode: Atlas talks to its local proxy, so no VPN is needed. The step turns green when the proxy answers on port 9050 or 9150.',
+    'Turn on <b>Send pages through Tor</b>. This switch is part of the paid unlock.',
+    'Tap <b>Check the connection</b>. Atlas asks check.torproject.org, through the proxy, if you arrive through Tor, and shows the exit address.']) + '<p>With Tor on, every page goes through Tor and the page look stays strict. If Orbot stops, pages do not load: nothing goes out directly. Downloads and Safe Browsing are off while Tor is on, because they would not go through Tor. Any app that opens a local SOCKS5 proxy on port 9050 or 9150 works too (InviZible Pro, Tor in Termux): pick the port under <b>Proxy port</b>. It is not the Tor Browser. Use that when you need the strongest anonymity.</p>', 'tor')
+g += card('Swipe to go back', '<p>Swipe from the left third of the screen to the right to go back. Swipe from the right third to the left to go forward. A short or slow swipe does nothing, and a swipe that starts in the middle is left to the page.</p>', 'swipe')
 g += card('Make it your default browser', steps([
     'Open Android Settings, then <b>Apps</b>, then <b>Default apps</b>.',
     'Tap <b>Browser app</b>. The name can differ on your phone.',
@@ -188,7 +198,8 @@ recipes = [
     ('Restore a purchase on a new phone', ['Tap <b>Settings</b>, then <b>Unique defense</b>.', 'Tap <b>Restore purchase</b>.']),
     ('Change the search engine', ['Tap <b>Settings</b>, then <b>Search engine</b>.', 'Tap the one you want.']),
     ('Switch to the Black look', ['Tap <b>Settings</b>, then <b>Look</b>.', 'Tap <b>Black</b>.']),
-    ('Browse in a private session', ['Tap <b>Private</b> in the bar at the bottom.', 'Browse.', 'Tap <b>Erase</b>, then <b>Erase private session</b> when you finish.']),
+    ('Send every page through Tor', ['Tap <b>Settings</b>, then <b>Tor through Orbot</b>.', 'Follow the four steps: install Orbot, start it, turn on <b>Send pages through Tor</b>, then <b>Check the connection</b>.']),
+    ('Browse in a private session', ['Open the menu, then <b>Private session</b>.', 'Browse.', 'Tap the grey bin at the top left when you finish. One tap destroys the session.']),
     ('Save a page for later', ['Open an https page.', 'Tap the three dots, then <b>Add bookmark</b>.', 'To open it later, tap the three dots, then <b>Bookmarks</b>.']),
     ('Download a file', ['Tap the file link on an https page.', 'Tap <b>Download</b> on the sheet.', 'Find the file in your Downloads folder.']),
     ('Turn off Google Safe Browsing', ['Tap <b>Settings</b>, then <b>Safe Browsing</b>.', 'Turn the switch off. New tabs follow the change.']),
@@ -271,6 +282,7 @@ pv = card('Promises', dots([
     'The app has no AI service.',
     'The app does not sell or share data, because we do not collect any.']))
 pv += card('What stays on your phone', '<p>These things stay on your phone and nowhere else: your settings (look, search engine, Safe Browsing), the switches you set for each site, your bookmarks, the addresses of your open tabs, and a local secret that the app uses to make a different small change for each site. The app seals the bookmarks, the tab addresses and the secret with the Android Keystore. The app turns Android backup off, so none of this goes to a cloud backup or a new phone.</p><p>The private session keeps no bookmarks and no tab addresses. It uses a new secret every time. The Erase key removes its cookies, storage and cache.</p><p>The app does not keep a history of pages.</p>')
+pv += card('Tor through Orbot', '<p>This part is optional and paid. When you turn it on, the app sends page traffic to a Tor proxy that runs on your own phone (Orbot or a similar app). The app does not run Tor itself and sees no traffic that Orbot carries. When you tap <b>Check the connection</b>, the app asks check.torproject.org one question through that proxy. It does not send that question at any other time.</p>')
 pv += card('Who the app talks to', '<p>Anonymous Atlas talks to the sites that you open, and to nobody else. It sends your requests to those sites like any browser. Your search words go to the search engine that you pick. The app has no deal with any search engine.</p><p>The app shows pages with <b>Android System WebView</b>, a Google component that Google Play updates. Two things in it are outside our control:</p>' + dots([
     '<b>Google Safe Browsing</b> checks pages against a list of harmful pages. Google can see which pages are checked. The app has it on by default. Turn it off in Settings, then Safe Browsing.',
     '<b>WebView usage statistics and crash reports.</b> Android System WebView sends these to Google only for people who share usage and diagnostics with Google in Android settings. Google says they contain system information, feature usage, performance and memory use, and no web addresses, and that each report carries a random token that is not shared between apps. The app turns the usage statistics off for itself. It cannot turn the crash reports off.']) + '<p>Google Play can check whether an update of the app is ready and can ask you for a rating. The app does not send any data of its own for this.</p>', 'talks')
