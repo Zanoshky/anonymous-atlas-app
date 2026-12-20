@@ -7,6 +7,7 @@ h1{font-size:18px;margin:0 0 6px} h2{font-size:15px;margin:14px 0 4px;border-bot
 .r{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid #eee;font-family:ui-monospace,monospace;font-size:13px}
 .ok{color:#0a7a2f}.no{color:#c0182b;font-weight:700}
 .wrap{border:1px dashed #999;padding:4px;margin:6px 0}
+.pseudo{height:200px;background:#eef}.pseudo::before{content:"OGLAS";display:block;font-size:12px;color:#888}
 a,button{font-size:15px} .btn{display:inline-block;margin:3px 0;padding:6px 10px;border:1px solid #06f;border-radius:8px;color:#06f;text-decoration:none;background:#fff}
 </style></head><body>
 <h1>Atlas probe</h1><div id="sum" class="r"></div>
@@ -15,6 +16,11 @@ a,button{font-size:15px} .btn{display:inline-block;margin:3px 0;padding:6px 10px
 <div class="wrap" id="w1"><ins class="adsbygoogle" style="display:block;height:90px;background:#fdd" data-ad-slot="1">AD BOX 1</ins></div>
 <div id="after1">Text right after ad box 1 (it should move up when the space collapses).</div>
 <div class="wrap" id="w2"><div id="div-gpt-ad-1" style="height:60px;background:#fdd">GPT AD BOX</div><p>This text must stay.</p></div>
+<div class="wrap" id="w3"><div class="pseudo"></div></div>
+<div id="after3">Text after the CSS label box (OGLAS drawn by CSS).</div>
+<section id="w4"><label>Advertisement</label><div style="height:200px;background:#eef"></div></section>
+<div id="after4">Text after the label and blank slot (like 9gag).</div>
+<nav><a id="nav-ads" href="#">Ads</a> <span>(a menu word, must stay)</span></nav>
 <div id="net" class="r"></div>
 <h2>Links</h2>
 <a class="btn" href="probe.html?utm_source=x&fbclid=y&keep=1">Link with tracking tags</a> <span id="q"></span><br>
@@ -75,6 +81,6 @@ probe('https://pagead2.googlesyndication.com/pagead/1x1.gif','googlesyndication'
 probe('https://www.google-analytics.com/collect','google-analytics');
 probe('https://zanoshky.github.io/anonymous-atlas-app/img/icon-192.png','own image (control, must load)');
 document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('fileout').textContent=f?f.name+' '+f.size+' bytes':'none'});
-setTimeout(()=>{const w1=document.getElementById('w1'),w2=document.getElementById('w2'),ad=document.getElementById('div-gpt-ad-1');row('ad box 1 space collapsed',getComputedStyle(w1).display==='none'||w1.offsetHeight<10,true);row('real text next to ad stays',w2.offsetParent!==null&&/must stay/.test(w2.innerText),true);row('gpt ad box hidden',ad.offsetHeight===0,true);},2500);
+setTimeout(()=>{const w1=document.getElementById('w1'),w2=document.getElementById('w2'),ad=document.getElementById('div-gpt-ad-1');row('ad box 1 space collapsed',getComputedStyle(w1).display==='none'||w1.offsetHeight<10,true);row('real text next to ad stays',w2.offsetParent!==null&&/must stay/.test(w2.innerText),true);row('gpt ad box hidden',ad.offsetHeight===0,true);row('CSS label box (OGLAS) collapsed',document.getElementById('w3').offsetHeight<10,true);row('label + blank slot collapsed',document.getElementById('w4').offsetHeight<10,true);row('menu word Ads stays',document.getElementById('nav-ads').offsetParent!==null,true);},2500);
 setTimeout(()=>{sum.innerHTML='<span>checks</span><span class="'+(fails?'no':'ok')+'">'+(total-fails)+' of '+total+(fails?' ('+fails+' failed)':' pass')+'</span>';document.title='probe '+fails+' failed'},3200);
 </script></body></html>
