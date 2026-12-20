@@ -104,14 +104,15 @@ home += card('What it does', '<div class="two"><div><h3>Always on</h3>' + dots([
     'Turns off WebGL, Web Audio, WebRTC and device sensors',
     'Adds a small, stable change to canvas pixels for each site',
     'Never offers camera, microphone or location, with no prompt',
-    'Blocks pages that are not encrypted until you agree']) + '</div><div><h3>Your choice</h3>' + dots([
+    'Blocks pages that are not encrypted until you agree',
+    'Optional unique defense: a different look on every site']) + '</div><div><h3>Your choice</h3>' + dots([
     'Loosen one feature for one site in Site controls',
     'Pick the search engine: DuckDuckGo, Startpage, Brave Search, Mojeek or Ecosia',
     'Turn Google Safe Browsing off',
     'Bookmarks and open tabs, sealed on your phone',
     'An erasable private session in its own process',
     'Light, Dark or Black look']) + '</div></div>', 'does')
-home += card('Free', '<p>Anonymous Atlas is free. It has no ads and no account. Strict mode is on for everyone. There is nothing to buy in version 1.0.</p>', 'free')
+home += card('Free, with one optional extra', '<p>Anonymous Atlas is free. It has no ads and no account. Strict mode, blocking, empty space removal and the private session are free for everyone.</p><p>One optional extra, the <b>unique defense</b>, gives every site a different look: a different phone model and Android version in the user agent, a different time zone, different device facts and a small, stable change in canvas pixels. A site that you visit twice sees the same look both times. No two sites see the same one. It costs 0.99 a month, or 19.99 once. Pay in Google Play, no account.</p>', 'free')
 home += card('What it cannot do', '<p>Android WebView is a page drawing part. It is not a full browser engine, so some limits are permanent. Anonymous Atlas does not hide your IP address. It does not stop every tracker or every fingerprint. It cannot make a private session leave no trace. The page report lists what stays open on each page. For strong anonymity use Tor Browser.</p>', 'limits')
 home += card('The guide', '''<table><thead><tr><th>Page</th><th>What is in it</th></tr></thead><tbody>
 <tr><td><a href="guide.html">Guide</a></td><td>Every screen, in order</td></tr>
@@ -142,6 +143,11 @@ g += card('Site controls', '<p>These switches apply to one site, such as example
     '<b>Allow WebGL on this site</b>: off by default. Turn it on for a map or a game.',
     '<b>Allow Web Audio on this site</b>: off by default. Turn it on for a sound tool.']) + '<p>Tap <b>Reset this site</b> to put every switch back. The change applies when the page loads again.</p>', 'site')
 g += card('Strict mode', '<p>Strict mode is on for every site and for every user. It is free. Open Settings, then <b>Strict mode</b> to read what it does. You cannot turn it off for the whole browser. You can loosen one feature for one site in Site controls.</p><p>Camera, microphone and location are never available. The app does not hold these permissions. It denies every request from a site with no prompt. Video calls and map location do not work in Anonymous Atlas.</p>', 'strict')
+g += card('Unique defense (optional, paid)', '<p>Without it, every site sees the same common look and your real canvas pixels. With it, each site sees its own look, picked from your phone and a local secret: the phone model and Android version in the user agent and the client hints, a Chrome version a little behind the real one, the device facts, the time zone and a small change in canvas pixels. Visit a site again and it sees the same look. Visit another site and it sees a different one.</p>' + dots([
+    'Open Settings, then <b>Unique defense</b>. Choose <b>Get it for a month</b> or <b>Buy once</b>. Google Play takes the payment.',
+    'Tap <b>Make new looks</b> to give every site a fresh look.',
+    'In Site controls, the switch <b>Fingerprint noise</b> turns the unique look off for one site. Turn it off if a date picker or a drawing tool looks wrong.',
+    'The language and the screen density stay real, because the web page and its request headers must agree.']) + '<p>The subscription renews every month and you cancel it in Google Play. The one time purchase is yours for good. Tap <b>Restore purchase</b> on a new phone. It is not Tor and it cannot make you anonymous.</p>', 'unique')
 g += card('Tabs and bookmarks', dots([
     'Tap <b>Tabs</b> to see every tab. Tap a tab to open it. Tap the cross to close it. Tap <b>New tab</b> to add one. You can keep 12 tabs.',
     'Open More, then <b>Add bookmark</b> on an https page. Open More, then <b>Bookmarks</b> to see them. Tap the bin to remove one.',
@@ -177,6 +183,9 @@ recipes = [
     ('Use a map or a 3D page', ['Tap the blue number, then <b>Site controls</b>.', 'Turn on <b>Allow WebGL on this site</b>.', 'Reload the page. Map location still does not work, by design.']),
     ('Use a sound tool or a web synth', ['Tap the blue number, then <b>Site controls</b>.', 'Turn on <b>Allow Web Audio on this site</b>.', 'Reload the page. Plain audio and video play without this switch.']),
     ('Let a site load its ads and trackers', ['Tap the blue number, then <b>Site controls</b>.', 'Turn off <b>Block ads and trackers</b>.', 'Reload the page. Use this only for a site that breaks without it.']),
+    ('Turn on the unique defense', ['Tap <b>Settings</b>, then <b>Unique defense</b>.', 'Tap <b>Get it for a month</b> or <b>Buy once</b>.', 'Confirm in Google Play. The page reloads with its own look.']),
+    ('Give every site a fresh look', ['Tap <b>Settings</b>, then <b>Unique defense</b>.', 'Tap <b>Make new looks</b>.']),
+    ('Restore a purchase on a new phone', ['Tap <b>Settings</b>, then <b>Unique defense</b>.', 'Tap <b>Restore purchase</b>.']),
     ('Change the search engine', ['Tap <b>Settings</b>, then <b>Search engine</b>.', 'Tap the one you want.']),
     ('Switch to the Black look', ['Tap <b>Settings</b>, then <b>Look</b>.', 'Tap <b>Black</b>.']),
     ('Browse in a private session', ['Tap <b>Private</b> in the bar at the bottom.', 'Browse.', 'Tap <b>Erase</b>, then <b>Erase private session</b> when you finish.']),
@@ -204,6 +213,8 @@ fixes = [
     ('A download does not start', 'Only secure (https) downloads work. Downloads are off in a private session.', ['Open the page in a normal tab and tap the link again.', 'Allow Downloads for the Android download manager if your phone asks.']),
     ('The page stopped or went white', 'The page ran out of memory or its WebView process crashed.', ['Tap the three dots, then <b>Reload</b>.', 'Close other tabs. You can keep 12 tabs, and fewer is lighter.']),
     ('The app opened with no tabs', 'After three crashes in a row, the app starts bare. Your bookmarks are kept.', ['Open your bookmarks from the home page or More.', 'Report the crash with the steps that led to it.']),
+    ('The unique defense says Off after I paid', 'Play can take a minute to confirm a payment, or you are on a different Google account.', ['Tap <b>Settings</b>, then <b>Unique defense</b>, then <b>Restore purchase</b>.', 'Check that the Google account in Google Play is the one that paid.']),
+    ('A date picker or a drawing tool looks wrong with the unique defense', 'The unique look changes the time zone and a few canvas pixels for that site.', ['Tap the blue number, then <b>Site controls</b>.', 'Turn off <b>Fingerprint noise</b> for that site, then reload.']),
     ('A link from another app opens in another browser', 'Anonymous Atlas is not your default browser.', ['Open Android Settings, then <b>Apps</b>, then <b>Default apps</b>.', 'Tap <b>Browser app</b> and choose <b>Anonymous Atlas</b>.']),
 ]
 for h, why, st in fixes:
@@ -213,11 +224,13 @@ pages['runbook'] = page('runbook', 'Fixes', 'Fixes for Anonymous Atlas: a page t
 # ---------------------------------------------------------------- faq
 q = [
     ('Is Anonymous Atlas anonymous?', 'No. It reduces tracking and fingerprinting. It does not hide your IP address and it is not Tor. The name is a brand. For strong anonymity use Tor Browser.'),
-    ('Is it free?', 'Yes. It has no ads and no account. Version 1.0 has nothing to buy.'),
+    ('Is it free?', 'Yes. It has no ads and no account. One optional extra, the unique defense, costs 0.99 a month or 19.99 once. Everything else is free.'),
+    ('What does the unique defense do?', 'It gives each site its own look: a different phone model, Android version, Chrome version, device facts, time zone and canvas pixels. The same site always sees the same look. Different sites see different ones, so they cannot match you.'),
+    ('Can I cancel the subscription?', 'Yes. Open Google Play, then Payments and subscriptions, then Subscriptions. The one time purchase has nothing to cancel.'),
     ('What does it collect?', 'Nothing. It has no server and no analytics. Everything it keeps is on your phone. Read the <a href="privacy.html">privacy policy</a>.'),
     ('Why can I not use my camera, microphone or location?', 'The app never offers them. A site cannot ask, and no switch turns them on. This protects you from sites that read them. Video calls and map location do not work.'),
     ('Which engine shows the pages?', 'Android System WebView, the same part that many apps use. Google Play updates it. The app needs a recent version and tells you when it is too old.'),
-    ('Does Google see what I open?', 'Google Safe Browsing runs inside WebView and can see which pages are checked. You can turn it off in Settings, then Safe Browsing. WebView can also send its own crash reports. The app cannot switch that off.'),
+    ('Does Google see what I open?', 'Google Safe Browsing runs inside WebView and can see which pages are checked. You can turn it off in Settings, then Safe Browsing. Android System WebView can also send usage statistics and crash reports to Google, but only if you share usage and diagnostics with Google in Android settings. Google says they hold no web addresses. The app turns the statistics off for itself and cannot turn the crash reports off.'),
     ('What does the blue number mean?', 'It is the number of blocked ads and trackers plus the empty spaces collapsed on this page. Tap it for the report.'),
     ('Why does a page look narrow?', 'Letterboxing shows every page in a common size, so a site cannot read your real screen size. Turn it off for one site in Site controls.'),
     ('Does the private session leave no trace?', 'It does not promise that. It runs in its own process, keeps no bookmarks or saved tabs, and the Erase key removes cookies, storage and cache. Deletion can finish a moment later.'),
@@ -236,7 +249,8 @@ rep += card('What to include', dots(['The app version: Settings, then About Anon
 pages['report'] = page('report', 'Report a bug', 'How to report a bug or ask for a feature in Anonymous Atlas, and what to include.', 'report', 'Report a bug', 'Tell us what happened. A few details help us find the cause.', rep)
 
 # ---------------------------------------------------------------- changelog
-cl = card('1.0', '<p>First release.</p>' + dots([
+cl = card('1.2', '<p>Unique defense and fixes.</p>' + dots(['Optional unique defense: a different look on every site (phone model, Android version, Chrome version, device facts, time zone, canvas pixels), 0.99 a month or 19.99 once', 'Pages that are not encrypted now open after you agree', 'Empty space removal keeps real text and also removes a box that holds only an Advertisement label', 'One tab loads at a start, failed pages show their address, links open the tab they already have', 'The private session hides itself in recents']), '1-2')
+cl += card('1.0', '<p>First release.</p>' + dots([
     'A private browser on Android System WebView, with tabs, bookmarks and downloads',
     'Strict mode on for every site: letterboxing, no WebGL, no Web Audio, no WebRTC, no sensors, common device facts, stable canvas noise',
     'Local blocking of known ad and tracker hosts, link tag removal and empty space collapse',
@@ -259,9 +273,9 @@ pv = card('Promises', dots([
 pv += card('What stays on your phone', '<p>These things stay on your phone and nowhere else: your settings (look, search engine, Safe Browsing), the switches you set for each site, your bookmarks, the addresses of your open tabs, and a local secret that the app uses to make a different small change for each site. The app seals the bookmarks, the tab addresses and the secret with the Android Keystore. The app turns Android backup off, so none of this goes to a cloud backup or a new phone.</p><p>The private session keeps no bookmarks and no tab addresses. It uses a new secret every time. The Erase key removes its cookies, storage and cache.</p><p>The app does not keep a history of pages.</p>')
 pv += card('Who the app talks to', '<p>Anonymous Atlas talks to the sites that you open, and to nobody else. It sends your requests to those sites like any browser. Your search words go to the search engine that you pick. The app has no deal with any search engine.</p><p>The app shows pages with <b>Android System WebView</b>, a Google component that Google Play updates. Two things in it are outside our control:</p>' + dots([
     '<b>Google Safe Browsing</b> checks pages against a list of harmful pages. Google can see which pages are checked. The app has it on by default. Turn it off in Settings, then Safe Browsing.',
-    '<b>WebView crash reports.</b> Android System WebView can send its own crash reports to Google. The app cannot switch this off. The app turns off WebView usage statistics.']) + '<p>Google Play can check whether an update of the app is ready and can ask you for a rating. The app does not send any data of its own for this.</p>', 'talks')
+    '<b>WebView usage statistics and crash reports.</b> Android System WebView sends these to Google only for people who share usage and diagnostics with Google in Android settings. Google says they contain system information, feature usage, performance and memory use, and no web addresses, and that each report carries a random token that is not shared between apps. The app turns the usage statistics off for itself. It cannot turn the crash reports off.']) + '<p>Google Play can check whether an update of the app is ready and can ask you for a rating. The app does not send any data of its own for this.</p>', 'talks')
 pv += card('Permissions', '<p>Here is every permission Anonymous Atlas has, and why.</p><p><b>Network.</b> The app uses this to load the pages that you open. It sends no other data.</p><p>The app has no other permission. It does <b>not</b> hold the camera, the microphone or the location permission. A site that asks for them is denied at once, with no prompt. The app asks for no storage permission. Downloads go through the Android download manager. Uploads use the Android file picker.</p>', 'permissions')
-pv += card('Payments', '<p>Version 1.0 has no payments and no in app purchases.</p>')
+pv += card('Payments', '<p>The optional unique defense costs 0.99 a month (a subscription) or 19.99 once. Google Play takes the payment and holds the purchase under its own privacy policy. We receive no card details and no personal data. The app asks Google Play only whether the purchase is active, and keeps a sealed copy of the answer on your phone so that it works offline.</p>')
 pv += card('This guide', '<p>This guide uses no cookies, no analytics and no outside fonts or scripts. GitHub Pages hosts it. GitHub Pages keeps short server logs to run and protect the service. It handles these logs under its own privacy policy.</p>')
 pv += card('Children', '<p>Anonymous Atlas is for people 18 and over. It is not directed at children. It collects no personal data from anyone, of any age.</p>')
 pv += card('Delete your data', '<p>Everything Anonymous Atlas keeps is on your phone. If you clear the app\'s storage in Android settings, this removes all of it. If you uninstall the app, this also removes all of it. Files that you downloaded stay in your Downloads folder until you delete them. There is nothing on our side to delete.</p>')
@@ -277,6 +291,7 @@ tm += card('Using the app', dots([
     'The app reduces tracking and fingerprinting. It does not make you anonymous. It does not hide your IP address. It is not Tor. Do not rely on it where your safety depends on anonymity.',
     'Blocking can make a page look wrong or stop it working. Site controls let you loosen one site.',
     'The app shows pages with Android System WebView. You need a recent version for the app to browse.',
+    'The optional unique defense is a subscription at 0.99 a month or a one time purchase at 19.99, paid through Google Play. A subscription renews every month until you cancel it in Google Play. Refunds follow the Google Play rules.',
     'The private session does not promise that no trace is left.']))
 tm += card('No warranty', '<p>The app is provided as it is, without a warranty. To the extent that the law allows, Marko Zanoski is not liable for any loss that comes from using the app. Your legal rights as a consumer stay as they are.</p>')
 tm += card('Rights', '<p>The Anonymous Atlas app is proprietary. The text and images of this guide are under CC BY 4.0. Names of other products belong to their owners. Anonymous Atlas is not affiliated with Google, Mozilla, Brave or Tor.</p>')
