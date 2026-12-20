@@ -57,7 +57,7 @@ row('language',navigator.language);
 const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;row('timezone (Intl)',tz);
 row('Date().getTimezoneOffset',new Date().getTimezoneOffset());
 row('new Date().toString()',new Date().toString());
-const off=-new Date().getTimezoneOffset(),sign=off<0?'-':'+',a=Math.abs(off),g='GMT'+sign+String(Math.floor(a/60)).padStart(2,'0')+String(a%60).padStart(2,'0');
+const off=-new Date().getTimezoneOffset(),sign=off<0?'-':'+',ab=Math.abs(off),g='GMT'+sign+String(Math.floor(ab/60)).padStart(2,'0')+String(ab%60).padStart(2,'0');
 row('toString matches offset',new Date().toString().indexOf(g)>0,true);
 row('toLocaleString',new Date().toLocaleString());
 row('hours = Intl hours',new Date().getHours()===parseInt(new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23'}).format(new Date())),true);
