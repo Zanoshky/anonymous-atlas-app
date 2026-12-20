@@ -78,7 +78,7 @@ strip = ''
 if SHOTS:
     caps = ['The home page', 'The page report', 'Site controls', 'Strict mode', 'Settings', 'Private session']
     strip = '<div class="strip" role="list">' + ''.join(
-        f'<figure role="listitem"><img src="img/{f}" width="270" height="570" alt="{caps[n]}, a screen of the real app"><figcaption>{caps[n]}</figcaption></figure>'
+        f'<figure role="listitem"><img src="img/{f}" width="270" height="540" alt="{caps[n]}, a screen of the real app"><figcaption>{caps[n]}</figcaption></figure>'
         for n, f in enumerate(SHOTS)) + '</div>\n<p class="small">The screens above come from the real app.</p>\n'
 home = f'''<section class="hero">
 <img class="icon" src="img/icon-192.png" alt="" width="96" height="96">
