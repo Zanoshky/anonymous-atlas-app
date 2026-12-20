@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>Atlas probe</title>
+<style>
+body{font:15px/1.4 system-ui,sans-serif;margin:12px;background:#fff;color:#111}
+h1{font-size:18px;margin:0 0 6px} h2{font-size:15px;margin:14px 0 4px;border-bottom:1px solid #ccc}
+.r{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px solid #eee;font-family:ui-monospace,monospace;font-size:13px}
+.ok{color:#0a7a2f}.no{color:#c0182b;font-weight:700}
+.wrap{border:1px dashed #999;padding:4px;margin:6px 0}
+a,button{font-size:15px} .btn{display:inline-block;margin:3px 0;padding:6px 10px;border:1px solid #06f;border-radius:8px;color:#06f;text-decoration:none;background:#fff}
+</style></head><body>
+<h1>Atlas probe</h1><div id="sum" class="r"></div>
+<h2>Fingerprint surfaces</h2><div id="fp"></div>
+<h2>Blocking and cosmetic</h2>
+<div class="wrap" id="w1"><ins class="adsbygoogle" style="display:block;height:90px;background:#fdd" data-ad-slot="1">AD BOX 1</ins></div>
+<div id="after1">Text right after ad box 1 (it should move up when the space collapses).</div>
+<div class="wrap" id="w2"><div id="div-gpt-ad-1" style="height:60px;background:#fdd">GPT AD BOX</div><p>This text must stay.</p></div>
+<div id="net" class="r"></div>
+<h2>Links</h2>
+<a class="btn" href="probe.html?utm_source=x&fbclid=y&keep=1">Link with tracking tags</a> <span id="q"></span><br>
+<a class="btn" href="http://neverssl.com/">Open http page (expect Not encrypted sheet)</a><br>
+<a class="btn" href="mailto:support@zanoski.com">mailto link</a> <a class="btn" href="tel:+43123456">tel link</a><br>
+<a class="btn" href="intent://example.com#Intent;scheme=https;end">intent link (blocked)</a><br>
+<a class="btn" href="javascript:document.title='JS LINK RAN'">javascript link (blocked)</a><br>
+<a class="btn" href="https://expired.badssl.com/">Expired certificate</a><br>
+<a class="btn" href="sample.bin" download>Download sample.bin</a><br>
+<button onclick="window.open('https://example.com/')">window.open</button>
+<button onclick="alert('alert from page')">alert</button>
+<button onclick="navigator.geolocation&&navigator.geolocation.getCurrentPosition(()=>log('geo GRANTED'),()=>log('geo denied'))">geolocation</button>
+<h2>Upload and media</h2>
+<input type="file" id="file"> <span id="fileout"></span><br>
+<video controls playsinline width="300" src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"></video>
+<h2>Storage</h2><div id="st"></div>
+<div id="log"></div>
+<script>
+const fp=document.getElementById('fp'),sum=document.getElementById('sum');let fails=0,total=0;
+function row(name,val,expect){total++;const d=document.createElement('div');d.className='r';let cls='';if(expect!==undefined){cls=(String(val)===String(expect)||(typeof expect==='function'&&expect(val)))?'ok':'no';if(cls==='no')fails++;}d.innerHTML='<span>'+name+'</span><span class="'+cls+'">'+String(val).slice(0,60)+'</span>';fp.appendChild(d);}
+function log(t){const d=document.createElement('div');d.className='r';d.textContent=t;document.getElementById('log').appendChild(d);}
+row('geolocation',typeof navigator.geolocation,'undefined');
+row('mediaDevices',typeof navigator.mediaDevices,'undefined');
+row('RTCPeerConnection',typeof RTCPeerConnection,'undefined');
+row('AudioContext',typeof AudioContext,'undefined');
+row('DeviceMotionEvent',typeof DeviceMotionEvent,'undefined');
+row('getBattery',typeof navigator.getBattery,'undefined');
+let gl='none';try{gl=document.createElement('canvas').getContext('webgl')}catch(e){gl='err'}row('webgl context',gl,'null');
+row('screen w x h',screen.width+'x'+screen.height);
+row('inner w x h',innerWidth+'x'+innerHeight);
+row('screen = inner',(screen.width===innerWidth&&screen.height===innerHeight),true);
+row('devicePixelRatio',devicePixelRatio);
+row('hardwareConcurrency',navigator.hardwareConcurrency,4);
+row('deviceMemory',navigator.deviceMemory,4);
+row('platform',navigator.platform);
+row('maxTouchPoints',navigator.maxTouchPoints,5);
+row('userAgent',navigator.userAgent,v=>/Chrome\/\d+\.0\.0\.0 Mobile/.test(v)&&!/wv/.test(v));
+row('UA hint brand',navigator.userAgentData?navigator.userAgentData.brands.map(b=>b.brand).join(','):'none',v=>/Google Chrome/.test(v)&&!/WebView/.test(v));
+row('language',navigator.language);row('timezone',Intl.DateTimeFormat().resolvedOptions().timeZone);
+function cv(){const c=document.createElement('canvas');c.width=220;c.height=60;const x=c.getContext('2d');x.fillStyle='#f60';x.fillRect(10,10,120,30);x.font='18px Arial';x.fillStyle='#069';x.fillText('Atlas canvas test',6,34);return c.toDataURL()}
+const a=cv(),b=cv();row('canvas same twice',a===b,true);row('canvas hash',a.slice(-24));
+document.getElementById('q').textContent='search: '+location.search;
+document.getElementById('st').textContent='localStorage: '+(()=>{try{localStorage.setItem('k','v');return localStorage.getItem('k')}catch(e){return 'blocked'}})()+'  cookie: '+(document.cookie=('t=1;path=/'),document.cookie||'none');
+const net=document.getElementById('net');
+function probe(u,label){const i=new Image();i.onload=()=>{net.innerHTML+='<div>'+label+': LOADED</div>'};i.onerror=()=>{net.innerHTML+='<div>'+label+': blocked or failed</div>'};i.src=u+'?'+Date.now()}
+probe('https://pagead2.googlesyndication.com/pagead/1x1.gif','googlesyndication');
+probe('https://www.google-analytics.com/collect','google-analytics');
+probe('https://example.com/favicon.ico','example.com (control)');
+document.getElementById('file').addEventListener('change',e=>{const f=e.target.files[0];document.getElementById('fileout').textContent=f?f.name+' '+f.size+' bytes':'none'});
+setTimeout(()=>{sum.innerHTML='<span>checks</span><span class="'+(fails?'no':'ok')+'">'+(total-fails)+' of '+total+(fails?' ('+fails+' failed)':' pass')+'</span>';document.title='probe '+fails+' failed'},300);
+</script></body></html>
