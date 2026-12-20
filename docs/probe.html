@@ -53,7 +53,18 @@ row('platform',navigator.platform);
 row('maxTouchPoints',navigator.maxTouchPoints,5);
 row('userAgent',navigator.userAgent,v=>/Chrome\/\d+\.0\.0\.0 Mobile/.test(v)&&!/wv/.test(v));
 row('UA hint brand',navigator.userAgentData?navigator.userAgentData.brands.map(b=>b.brand).join(','):'none',v=>/Google Chrome/.test(v)&&!/WebView/.test(v));
-row('language',navigator.language);row('timezone',Intl.DateTimeFormat().resolvedOptions().timeZone);
+row('language',navigator.language);
+const tz=Intl.DateTimeFormat().resolvedOptions().timeZone;row('timezone (Intl)',tz);
+row('Date().getTimezoneOffset',new Date().getTimezoneOffset());
+row('new Date().toString()',new Date().toString());
+const off=-new Date().getTimezoneOffset(),sign=off<0?'-':'+',a=Math.abs(off),g='GMT'+sign+String(Math.floor(a/60)).padStart(2,'0')+String(a%60).padStart(2,'0');
+row('toString matches offset',new Date().toString().indexOf(g)>0,true);
+row('toLocaleString',new Date().toLocaleString());
+row('hours = Intl hours',new Date().getHours()===parseInt(new Intl.DateTimeFormat('en-US',{hour:'numeric',hourCycle:'h23'}).format(new Date())),true);
+row('UA model',(navigator.userAgent.match(/Android [0-9.]+; ([^)]+)\)/)||[])[1]||'?');
+row('UA Android',(navigator.userAgent.match(/Android ([0-9.]+);/)||[])[1]||'?');
+row('UA Chrome',(navigator.userAgent.match(/Chrome\/([0-9]+)/)||[])[1]||'?');
+if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){navigator.userAgentData.getHighEntropyValues(['model','platformVersion','fullVersionList']).then(v=>{const d=document.createElement('div');d.className='r';d.innerHTML='<span>hint model / platform</span><span>'+(v.model||'-')+' / '+(v.platformVersion||'-')+'</span>';fp.appendChild(d);}).catch(()=>{})}
 function cv(){const c=document.createElement('canvas');c.width=220;c.height=60;const x=c.getContext('2d');x.fillStyle='#f60';x.fillRect(10,10,120,30);x.font='18px Arial';x.fillStyle='#069';x.fillText('Atlas canvas test',6,34);return c.toDataURL()}
 const a=cv(),b=cv();row('canvas same twice',a===b,true);row('canvas hash',a.slice(-24));
 document.getElementById('q').textContent='search: '+location.search;
