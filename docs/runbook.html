@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixes · Anonymous Atlas</title>
+<meta name="description" content="Fixes for Anonymous Atlas: a page that looks wrong, a missing map, silent audio, WebView updates, downloads and more.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Fixes · Anonymous Atlas">
+<meta property="og:description" content="Fixes for Anonymous Atlas: a page that looks wrong, a missing map, silent audio, WebView updates, downloads and more.">
+<meta property="og:image" content="img/icon-192.png">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="32" height="32"><span>Anonymous Atlas</span></a>
+  <nav aria-label="Guide pages"><ul><li><a href="index.html">home</a></li><li><a href="guide.html">guide</a></li><li><a href="cookbook.html">cookbook</a></li><li><a href="runbook.html" aria-current="page">fixes</a></li><li><a href="faq.html">faq</a></li><li><a href="report.html">report a bug</a></li></ul></nav>
+</header>
+<div class="wrap">
+<main id="main">
+<div class="eyebrow">fixes</div>
+<h1>Fixes</h1>
+<div class="underline" aria-hidden="true"></div>
+<p class="lede">Use this page when something goes wrong. Each fix shows the symptom, why it happens and what to tap.</p>
+<section class="card" id="a-page-looks-narrow-or-has-black-bars" aria-labelledby="a-page-looks-narrow-or-has-black-bars-h"><h2 id="a-page-looks-narrow-or-has-black-bars-h">A page looks narrow or has black bars</h2>
+<p><b>Why:</b> Letterboxing shows the page in a common screen size. This hides your real screen size from sites.</p><ol class="steps"><li>Tap the blue number, then <b>Site controls</b>.</li><li>Turn off <b>Letterbox the screen</b> for that site.</li></ol>
+</section>
+<section class="card" id="a-map-a-game-or-a-3d-page-shows-nothing" aria-labelledby="a-map-a-game-or-a-3d-page-shows-nothing-h"><h2 id="a-map-a-game-or-a-3d-page-shows-nothing-h">A map, a game or a 3D page shows nothing</h2>
+<p><b>Why:</b> Strict mode turns WebGL off.</p><ol class="steps"><li>Tap the blue number, then <b>Site controls</b>.</li><li>Turn on <b>Allow WebGL on this site</b>, then reload.</li></ol>
+</section>
+<section class="card" id="a-sound-tool-is-silent-or-stops" aria-labelledby="a-sound-tool-is-silent-or-stops-h"><h2 id="a-sound-tool-is-silent-or-stops-h">A sound tool is silent or stops</h2>
+<p><b>Why:</b> Strict mode turns Web Audio off. Plain audio and video are not affected.</p><ol class="steps"><li>Open <b>Site controls</b> for that site.</li><li>Turn on <b>Allow Web Audio on this site</b>, then reload.</li></ol>
+</section>
+<section class="card" id="a-video-call-does-not-start-or-a-map-cannot-find-me" aria-labelledby="a-video-call-does-not-start-or-a-map-cannot-find-me-h"><h2 id="a-video-call-does-not-start-or-a-map-cannot-find-me-h">A video call does not start, or a map cannot find me</h2>
+<p><b>Why:</b> Anonymous Atlas never offers camera, microphone or location. This is on purpose, and no switch turns it on.</p><ol class="steps"><li>Use another browser or the site's own app for calls and location.</li></ol>
+</section>
+<section class="card" id="a-page-or-a-part-of-it-is-missing" aria-labelledby="a-page-or-a-part-of-it-is-missing-h"><h2 id="a-page-or-a-part-of-it-is-missing-h">A page or a part of it is missing</h2>
+<p><b>Why:</b> A blocked tracker or ad host may hold a part that the site needs.</p><ol class="steps"><li>Open <b>Site controls</b> for that site.</li><li>Turn off <b>Block ads and trackers</b>, then reload.</li><li>Tell us the site in a bug report so that we can fix the list.</li></ol>
+</section>
+<section class="card" id="a-drawing-or-photo-tool-shows-wrong-pixels" aria-labelledby="a-drawing-or-photo-tool-shows-wrong-pixels-h"><h2 id="a-drawing-or-photo-tool-shows-wrong-pixels-h">A drawing or photo tool shows wrong pixels</h2>
+<p><b>Why:</b> Fingerprint noise changes a few canvas pixels, the same few for one site.</p><ol class="steps"><li>Open <b>Site controls</b> for that site.</li><li>Turn off <b>Fingerprint noise</b>, then reload.</li></ol>
+</section>
+<section class="card" id="the-app-says-update-android-system-webview" aria-labelledby="the-app-says-update-android-system-webview-h"><h2 id="the-app-says-update-android-system-webview-h">The app says Update Android System WebView</h2>
+<p><b>Why:</b> Anonymous Atlas shows pages with Android System WebView. Yours is missing, turned off or too old to be safe.</p><ol class="steps"><li>Tap <b>Open Google Play</b> and update Android System WebView (or Android System WebView Beta, Chrome or the provider shown in Settings, WebView check).</li><li>Tap <b>Check again</b>.</li></ol>
+</section>
+<section class="card" id="this-connection-is-not-secure" aria-labelledby="this-connection-is-not-secure-h"><h2 id="this-connection-is-not-secure-h">This connection is not secure</h2>
+<p><b>Why:</b> The site's certificate did not check out, so the app stopped. It has no one tap bypass.</p><ol class="steps"><li>Check the date and time of your phone.</li><li>Try another network.</li><li>If it keeps happening, the site is at fault. Do not enter a password.</li></ol>
+</section>
+<section class="card" id="a-download-does-not-start" aria-labelledby="a-download-does-not-start-h"><h2 id="a-download-does-not-start-h">A download does not start</h2>
+<p><b>Why:</b> Only secure (https) downloads work. Downloads are off in a private session.</p><ol class="steps"><li>Open the page in a normal tab and tap the link again.</li><li>Allow Downloads for the Android download manager if your phone asks.</li></ol>
+</section>
+<section class="card" id="the-page-stopped-or-went-white" aria-labelledby="the-page-stopped-or-went-white-h"><h2 id="the-page-stopped-or-went-white-h">The page stopped or went white</h2>
+<p><b>Why:</b> The page ran out of memory or its WebView process crashed.</p><ol class="steps"><li>Tap the three dots, then <b>Reload</b>.</li><li>Close other tabs. You can keep 12 tabs, and fewer is lighter.</li></ol>
+</section>
+<section class="card" id="the-app-opened-with-no-tabs" aria-labelledby="the-app-opened-with-no-tabs-h"><h2 id="the-app-opened-with-no-tabs-h">The app opened with no tabs</h2>
+<p><b>Why:</b> After three crashes in a row, the app starts bare. Your bookmarks are kept.</p><ol class="steps"><li>Open your bookmarks from the home page or More.</li><li>Report the crash with the steps that led to it.</li></ol>
+</section>
+<section class="card" id="a-link-from-another-app-opens-in-another-browser" aria-labelledby="a-link-from-another-app-opens-in-another-browser-h"><h2 id="a-link-from-another-app-opens-in-another-browser-h">A link from another app opens in another browser</h2>
+<p><b>Why:</b> Anonymous Atlas is not your default browser.</p><ol class="steps"><li>Open Android Settings, then <b>Apps</b>, then <b>Default apps</b>.</li><li>Tap <b>Browser app</b> and choose <b>Anonymous Atlas</b>.</li></ol>
+</section>
+
+</main>
+<footer>
+  <ul>
+    <li><a href="https://play.google.com/store/apps/details?id=com.zanoshky.anonymousatlas">Google Play</a></li>
+    <li><a href="changelog.html">What is new</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="terms.html">Terms</a></li>
+    <li><a href="https://github.com/Zanoshky/anonymous-atlas-app/issues">Issues</a></li>
+    <li><a href="https://github.com/Zanoshky/anonymous-atlas-app/blob/main/LICENSE">License</a></li>
+    <li><a href="mailto:support@zanoski.com">support@zanoski.com</a></li>
+  </ul>
+  <p>CC BY 4.0 covers the guide text and images. The Anonymous Atlas app is proprietary. Marko Zanoski made it. Anonymous Atlas is not affiliated with Google, Mozilla, Brave or Tor.</p>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+name: Bug report
+description: Something in Anonymous Atlas does not work, looks wrong or crashes.
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time. One problem per report, please.
+        Before you attach a screenshot, crop or cover anything private. Issues here are public.
+        If you would rather not use GitHub, write to support@zanoski.com.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: "In Anonymous Atlas: Settings, About Anonymous Atlas. The version is on that row."
+      placeholder: "1.0"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model
+      description: Android settings, About phone.
+      placeholder: Pixel 8
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      description: Android settings, About phone, Android version.
+      placeholder: "15"
+    validations:
+      required: true
+  - type: input
+    id: webview
+    attributes:
+      label: WebView version
+      description: "In Anonymous Atlas: Settings, WebView check. The version is on that page."
+      placeholder: "145.0.7632.0"
+  - type: dropdown
+    id: where
+    attributes:
+      label: "Which screen?"
+      options:
+        - Home page
+        - Address bar and tabs
+        - Page report
+        - Site controls
+        - Strict mode page
+        - Private session
+        - Bookmarks
+        - Downloads
+        - Settings
+        - Privacy page
+        - Update Android System WebView page
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you tap, what did you expect and what did you see? Name the site if a page looks wrong. Do not include private addresses.
+    validations:
+      required: true
+  - type: dropdown
+    id: again
+    attributes:
+      label: Does it happen again?
+      options:
+        - Every time
+        - Sometimes
+        - Once

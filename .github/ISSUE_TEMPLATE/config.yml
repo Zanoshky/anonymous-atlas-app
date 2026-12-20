@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: User guide
+    url: https://zanoshky.github.io/anonymous-atlas-app/
+    about: How Strict mode works, site controls, the private session and fixes for common problems.
+  - name: anonymousatlas.zanoski.com
+    url: https://anonymousatlas.zanoski.com
+    about: The Anonymous Atlas website, with the privacy policy and contact details.

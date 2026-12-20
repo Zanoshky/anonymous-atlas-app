@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide · Anonymous Atlas</title>
+<meta name="description" content="The Anonymous Atlas guide: the page report, site controls, strict mode, tabs, bookmarks and the private session.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Guide · Anonymous Atlas">
+<meta property="og:description" content="The Anonymous Atlas guide: the page report, site controls, strict mode, tabs, bookmarks and the private session.">
+<meta property="og:image" content="img/icon-192.png">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="img/icon-192.png" alt="" width="32" height="32"><span>Anonymous Atlas</span></a>
+  <nav aria-label="Guide pages"><ul><li><a href="index.html">home</a></li><li><a href="guide.html" aria-current="page">guide</a></li><li><a href="cookbook.html">cookbook</a></li><li><a href="runbook.html">fixes</a></li><li><a href="faq.html">faq</a></li><li><a href="report.html">report a bug</a></li></ul></nav>
+</header>
+<div class="wrap">
+<main id="main">
+<div class="eyebrow">guide</div>
+<h1>Guide</h1>
+<div class="underline" aria-hidden="true"></div>
+<p class="lede">Every screen of Anonymous Atlas, in order.</p>
+<section class="card" id="screen" aria-labelledby="screen-h"><h2 id="screen-h">The screen</h2>
+<p>The top bar has three parts: the blue <b>number</b> (the page report), the <b>address bar</b> and the <b>More</b> key (three dots). The bar at the bottom has four places: <b>Page</b>, <b>Tabs</b>, <b>Private</b> and <b>Settings</b>.</p><ul class="dots"><li>The address bar opens a page when you type an address, and searches when you type words.</li><li>The blue number adds the blocked ads and trackers to the collapsed spaces on this page.</li><li>More has New tab, Add bookmark, Share page, Reload, Site controls, Bookmarks and Settings.</li></ul>
+</section>
+<section class="card" id="open" aria-labelledby="open-h"><h2 id="open-h">Open a page</h2>
+<ol class="steps"><li>Tap the address bar and type an address or words.</li><li>Tap Go on the keyboard.</li><li>A page with an address that starts with http (not https) shows a <b>Not encrypted</b> sheet. Tap <b>Go back</b> or <b>Open anyway</b>.</li></ol><p>Anonymous Atlas removes link tags such as utm_source and fbclid from the address before it opens the page. The report counts them as <b>link tags removed</b>.</p>
+</section>
+<section class="card" id="report" aria-labelledby="report-h"><h2 id="report-h">The page report</h2>
+<p>Tap the blue number. The sheet shows the verdict first, then four counts: trackers, ads, link tags removed and spaces collapsed. It also lists what stays open on the page. These are network timing, the real screen density, time zone, language and fonts, the WebView version, and Google parts such as crash reports and Safe Browsing.</p><p>Tap <b>Site controls</b> to change one site. Tap <b>Reload</b> to load the page again.</p>
+</section>
+<section class="card" id="site" aria-labelledby="site-h"><h2 id="site-h">Site controls</h2>
+<p>These switches apply to one site, such as example.com. Subdomains share the setting. Each switch has a <b>What is…?</b> row with a <b>?</b> key. Tap it to read what the switch does.</p><ul class="dots"><li><b>Block ads and trackers</b>: on by default. Turn it off if a site breaks.</li><li><b>Collapse empty ad space</b>: on by default. Turn it off to see the blocked spaces.</li><li><b>Letterbox the screen</b>: on by default. Turn it off if a page looks wrong.</li><li><b>Fingerprint noise</b>: on by default. Turn it off if a drawing tool shows wrong pixels.</li><li><b>Allow WebGL on this site</b>: off by default. Turn it on for a map or a game.</li><li><b>Allow Web Audio on this site</b>: off by default. Turn it on for a sound tool.</li></ul><p>Tap <b>Reset this site</b> to put every switch back. The change applies when the page loads again.</p>
+</section>
+<section class="card" id="strict" aria-labelledby="strict-h"><h2 id="strict-h">Strict mode</h2>
+<p>Strict mode is on for every site and for every user. It is free. Open Settings, then <b>Strict mode</b> to read what it does. You cannot turn it off for the whole browser. You can loosen one feature for one site in Site controls.</p><p>Camera, microphone and location are never available. The app does not hold these permissions. It denies every request from a site with no prompt. Video calls and map location do not work in Anonymous Atlas.</p>
+</section>
+<section class="card" id="tabs" aria-labelledby="tabs-h"><h2 id="tabs-h">Tabs and bookmarks</h2>
+<ul class="dots"><li>Tap <b>Tabs</b> to see every tab. Tap a tab to open it. Tap the cross to close it. Tap <b>New tab</b> to add one. You can keep 12 tabs.</li><li>Open More, then <b>Add bookmark</b> on an https page. Open More, then <b>Bookmarks</b> to see them. Tap the bin to remove one.</li><li>Open tabs and bookmarks are kept on your phone, sealed with the Android Keystore. The private session keeps neither.</li></ul>
+</section>
+<section class="card" id="private" aria-labelledby="private-h"><h2 id="private-h">Private session</h2>
+<ol class="steps"><li>Tap <b>Private</b> in the bar at the bottom. A tinted bar shows that you are in a private session.</li><li>Browse. It has its own tabs, cookies and storage. It keeps no bookmarks and no saved tabs. Downloads are off.</li><li>Tap <b>Erase</b> in the bar at the bottom, then <b>Erase private session</b>. It closes every private tab and removes cookies, storage and cache.</li></ol><p>Deletion can finish a moment later. The private session does not promise that no trace is left.</p>
+</section>
+<section class="card" id="settings" aria-labelledby="settings-h"><h2 id="settings-h">Settings</h2>
+<table><thead><tr><th>Row</th><th>What it does</th></tr></thead><tbody><tr><td>Look</td><td>Follow the phone, Light, Dark or Black</td></tr><tr><td>Language</td><td>Opens the Android page for the app language (Android 13 and newer)</td></tr><tr><td>Strict mode</td><td>What strict mode does, and the three things that are never available</td></tr><tr><td>Search engine</td><td>DuckDuckGo, Startpage, Brave Search, Mojeek or Ecosia</td></tr><tr><td>Filters</td><td>How many hosts are blocked</td></tr><tr><td>Safe Browsing</td><td>Turn Google Safe Browsing on or off</td></tr><tr><td>Private session</td><td>What the private session keeps and removes, and a key to open one</td></tr><tr><td>WebView check</td><td>The WebView provider, its version, and whether it is new enough</td></tr><tr><td>Privacy</td><td>The promises, every permission and what is outside our control</td></tr><tr><td>Help</td><td>This guide, the bug report form and the privacy policy</td></tr><tr><td>About Anonymous Atlas</td><td>Version, a coffee link and credits</td></tr></tbody></table>
+</section>
+<section class="card" id="default" aria-labelledby="default-h"><h2 id="default-h">Make it your default browser</h2>
+<ol class="steps"><li>Open Android Settings, then <b>Apps</b>, then <b>Default apps</b>.</li><li>Tap <b>Browser app</b>. The name can differ on your phone.</li><li>Choose <b>Anonymous Atlas</b>. Links from other apps then open in it.</li></ol>
+</section>
+
+</main>
+<footer>
+  <ul>
+    <li><a href="https://play.google.com/store/apps/details?id=com.zanoshky.anonymousatlas">Google Play</a></li>
+    <li><a href="changelog.html">What is new</a></li>
+    <li><a href="privacy.html">Privacy</a></li>
+    <li><a href="terms.html">Terms</a></li>
+    <li><a href="https://github.com/Zanoshky/anonymous-atlas-app/issues">Issues</a></li>
+    <li><a href="https://github.com/Zanoshky/anonymous-atlas-app/blob/main/LICENSE">License</a></li>
+    <li><a href="mailto:support@zanoski.com">support@zanoski.com</a></li>
+  </ul>
+  <p>CC BY 4.0 covers the guide text and images. The Anonymous Atlas app is proprietary. Marko Zanoski made it. Anonymous Atlas is not affiliated with Google, Mozilla, Brave or Tor.</p>
+</footer>
+</div>
+</body>
+</html>

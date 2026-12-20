@@ -1,0 +1,36 @@
+name: Feature request
+description: An idea that would make Anonymous Atlas better.
+title: "[idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One idea per request, please. Issues here are public.
+        Anonymous Atlas has no ads, no account and no analytics. Ideas that need any of these cannot be built.
+  - type: dropdown
+    id: where
+    attributes:
+      label: "Which screen or part?"
+      options:
+        - Home page
+        - Address bar and tabs
+        - Page report
+        - Site controls
+        - Strict mode page
+        - Private session
+        - Bookmarks
+        - Downloads
+        - Settings
+        - Privacy page
+        - Update Android System WebView page
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: Describe the problem first, then your idea.
+    validations:
+      required: true
