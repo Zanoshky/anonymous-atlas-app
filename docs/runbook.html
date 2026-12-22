@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fixes · Anonymous Atlas</title>
-<meta name="description" content="Fixes for Anonymous Atlas: a page that looks wrong, a missing map, silent audio, WebView updates, downloads and more.">
+<meta name="description" content="Fixes for Anonymous Atlas: a page that looks wrong, a missing map, silent audio, filter lists, WebView updates, downloads and more.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Fixes · Anonymous Atlas">
-<meta property="og:description" content="Fixes for Anonymous Atlas: a page that looks wrong, a missing map, silent audio, WebView updates, downloads and more.">
+<meta property="og:description" content="Fixes for Anonymous Atlas: a page that looks wrong, a missing map, silent audio, filter lists, WebView updates, downloads and more.">
 <meta property="og:image" content="img/shot-1.webp">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="stylesheet" href="style.css">
@@ -25,22 +25,52 @@
 <div class="underline" aria-hidden="true"></div>
 <p class="lede">Use this page when something goes wrong. Each fix shows the symptom, why it happens and what to tap.</p>
 <section class="card" id="a-page-looks-narrow-or-has-black-bars" aria-labelledby="a-page-looks-narrow-or-has-black-bars-h"><h2 id="a-page-looks-narrow-or-has-black-bars-h">A page looks narrow or has black bars</h2>
-<p><b>Why:</b> Letterboxing shows the page in a common screen size. This hides your real screen size from sites.</p><ol class="steps"><li>Tap the blue number, then <b>Site controls</b>.</li><li>Turn off <b>Letterbox the screen</b> for that site.</li></ol>
+<p><b>Why:</b> Letterboxing shows the page in a common screen size. This hides your real screen size from sites.</p><ol class="steps"><li>Open the menu, then <b>Site controls</b>.</li><li>Turn off <b>Letterbox the screen</b> for that site.</li><li>Or open <b>Settings</b>, <b>Strict mode</b>, and turn on <b>Use the whole window</b> for every site.</li></ol>
 </section>
 <section class="card" id="a-map-a-game-or-a-3d-page-shows-nothing" aria-labelledby="a-map-a-game-or-a-3d-page-shows-nothing-h"><h2 id="a-map-a-game-or-a-3d-page-shows-nothing-h">A map, a game or a 3D page shows nothing</h2>
-<p><b>Why:</b> Strict mode turns WebGL off.</p><ol class="steps"><li>Tap the blue number, then <b>Site controls</b>.</li><li>Turn on <b>Allow WebGL on this site</b>, then reload.</li></ol>
+<p><b>Why:</b> Strict mode turns WebGL off.</p><ol class="steps"><li>Open the menu, then <b>Site controls</b>.</li><li>Turn on <b>Allow WebGL on this site</b>, then go back.</li></ol>
 </section>
 <section class="card" id="a-sound-tool-is-silent-or-stops" aria-labelledby="a-sound-tool-is-silent-or-stops-h"><h2 id="a-sound-tool-is-silent-or-stops-h">A sound tool is silent or stops</h2>
-<p><b>Why:</b> Strict mode turns Web Audio off. Plain audio and video are not affected.</p><ol class="steps"><li>Open <b>Site controls</b> for that site.</li><li>Turn on <b>Allow Web Audio on this site</b>, then reload.</li></ol>
+<p><b>Why:</b> Strict mode turns Web Audio off. Plain audio and video are not affected.</p><ol class="steps"><li>Open <b>Site controls</b> for that site.</li><li>Turn on <b>Allow Web Audio on this site</b>, then go back.</li></ol>
 </section>
 <section class="card" id="a-video-call-does-not-start-or-a-map-cannot-find-me" aria-labelledby="a-video-call-does-not-start-or-a-map-cannot-find-me-h"><h2 id="a-video-call-does-not-start-or-a-map-cannot-find-me-h">A video call does not start, or a map cannot find me</h2>
 <p><b>Why:</b> Anonymous Atlas never offers camera, microphone or location. This is on purpose, and no switch turns it on.</p><ol class="steps"><li>Use another browser or the site's own app for calls and location.</li></ol>
 </section>
 <section class="card" id="a-page-or-a-part-of-it-is-missing" aria-labelledby="a-page-or-a-part-of-it-is-missing-h"><h2 id="a-page-or-a-part-of-it-is-missing-h">A page or a part of it is missing</h2>
-<p><b>Why:</b> A blocked tracker or ad host may hold a part that the site needs.</p><ol class="steps"><li>Open <b>Site controls</b> for that site.</li><li>Turn off <b>Block ads and trackers</b>, then reload.</li><li>Tell us the site in a bug report so that we can fix the list.</li></ol>
+<p><b>Why:</b> A blocked tracker or ad host may hold a part that the site needs.</p><ol class="steps"><li>Tap the blue number. Under <b>Blocked on this page</b>, tap <b>Allow</b> next to the host that the page needs, then reload.</li><li>Or open <b>Site controls</b> and turn off <b>Block ads and trackers</b> for that site.</li><li>Tell us the site in a bug report so that we can fix the list.</li></ol>
+</section>
+<section class="card" id="pages-break-after-i-loaded-more-filter-lists" aria-labelledby="pages-break-after-i-loaded-more-filter-lists-h"><h2 id="pages-break-after-i-loaded-more-filter-lists-h">Pages break after I loaded more filter lists</h2>
+<p><b>Why:</b> A large set of lists can block a part that a page needs, and it uses memory.</p><ol class="steps"><li>Open <b>Settings</b>, <b>Filters</b>, <b>Filter lists</b>. The top card says <b>Light</b>, <b>Heavy</b> or <b>Too much</b>.</li><li>Take a large list out, or tap <b>Back to the built in set</b>.</li><li>Turn off <b>Block more aggressively</b> on the Filters page if a wanted file is caught.</li></ol>
+</section>
+<section class="card" id="a-filter-list-says-it-did-not-refresh" aria-labelledby="a-filter-list-says-it-did-not-refresh-h"><h2 id="a-filter-list-says-it-did-not-refresh-h">A filter list says it did not refresh</h2>
+<p><b>Why:</b> The server of the list did not answer, or the answer was not a usable list. The older rules stay in use.</p><ol class="steps"><li>Open <b>Settings</b>, <b>Filters</b>, <b>Filter lists</b>.</li><li>Tap the list, then <b>Refresh this list</b>.</li><li>Check your network. If Tor is on, Orbot must be running.</li></ol>
+</section>
+<section class="card" id="a-row-says-pro" aria-labelledby="a-row-says-pro-h"><h2 id="a-row-says-pro-h">A row says Pro</h2>
+<p><b>Why:</b> The row is part of Pro: more lists, lists by link, Refresh all, the daily refresh and the search in the lists.</p><ol class="steps"><li>Tap the row to see what Pro gives.</li><li>The built in lists, your own rules and the allow key of the page report stay free.</li></ol>
+</section>
+<section class="card" id="the-address-bar-finishes-a-site-that-i-do-not-want" aria-labelledby="the-address-bar-finishes-a-site-that-i-do-not-want-h"><h2 id="the-address-bar-finishes-a-site-that-i-do-not-want-h">The address bar finishes a site that I do not want</h2>
+<p><b>Why:</b> The bar guesses from a list on your phone, your bookmarks and your open tabs.</p><ol class="steps"><li>Delete a letter. The grey part goes away and <b>Go</b> then searches for what you typed.</li><li>To stop it, open <b>Settings</b>, <b>Address bar</b>, and turn off <b>Finish what I type</b>.</li></ol>
+</section>
+<section class="card" id="the-address-bar-is-gone" aria-labelledby="the-address-bar-is-gone-h"><h2 id="the-address-bar-is-gone-h">The address bar is gone</h2>
+<p><b>Why:</b> It slides away when you scroll down a page, to give the page more room.</p><ol class="steps"><li>Scroll up a little, or drag down. At the top of the page it is always there.</li></ol>
+</section>
+<section class="card" id="a-cookie-notice-stays-on-the-page" aria-labelledby="a-cookie-notice-stays-on-the-page-h"><h2 id="a-cookie-notice-stays-on-the-page-h">A cookie notice stays on the page</h2>
+<p><b>Why:</b> A few notices have no button that the app can press, or sit in a part of the page that it cannot reach.</p><ol class="steps"><li>Tap the button of the notice yourself.</li><li>Or open <b>Settings</b>, <b>Cookie notices</b>, and choose <b>Hide only</b>.</li></ol>
+</section>
+<section class="card" id="a-site-keeps-showing-dialogs" aria-labelledby="a-site-keeps-showing-dialogs-h"><h2 id="a-site-keeps-showing-dialogs-h">A site keeps showing dialogs</h2>
+<p><b>Why:</b> The page sends one message after another.</p><ol class="steps"><li>Tap <b>Stop this site's dialogs</b> on the sheet.</li></ol>
+</section>
+<section class="card" id="the-page-says-this-page-is-not-responding" aria-labelledby="the-page-says-this-page-is-not-responding-h"><h2 id="the-page-says-this-page-is-not-responding-h">The page says This page is not responding</h2>
+<p><b>Why:</b> The page is busy and does not react to touch.</p><ol class="steps"><li>Tap <b>Wait</b> to give it time.</li><li>Or tap <b>Stop page</b>. Your other tabs load again when you open them.</li></ol>
+</section>
+<section class="card" id="an-address-shows-a-note-instead-of-the-page" aria-labelledby="an-address-shows-a-note-instead-of-the-page-h"><h2 id="an-address-shows-a-note-instead-of-the-page-h">An address shows a note instead of the page</h2>
+<p><b>Why:</b> <b>Block adult sites</b> is on, and the address is on the list.</p><ol class="steps"><li>To allow one site, open <b>Settings</b>, <b>Filters</b>, and under <b>Your rules</b> type the host and tap <b>Allow</b>.</li><li>To turn the block off, open <b>Settings</b>, <b>Safe search and adult sites</b>.</li></ol>
+</section>
+<section class="card" id="the-text-of-a-site-is-too-small-or-too-large" aria-labelledby="the-text-of-a-site-is-too-small-or-too-large-h"><h2 id="the-text-of-a-site-is-too-small-or-too-large-h">The text of a site is too small or too large</h2>
+<p><b>Why:</b> Each site has its own text size, on top of the text size of your phone.</p><ol class="steps"><li>Open the menu, then <b>Site controls</b>.</li><li>Tap the minus or the plus next to <b>Text size</b>.</li></ol>
 </section>
 <section class="card" id="a-drawing-or-photo-tool-shows-wrong-pixels" aria-labelledby="a-drawing-or-photo-tool-shows-wrong-pixels-h"><h2 id="a-drawing-or-photo-tool-shows-wrong-pixels-h">A drawing or photo tool shows wrong pixels</h2>
-<p><b>Why:</b> Fingerprint noise changes a few canvas pixels, the same few for one site.</p><ol class="steps"><li>Open <b>Site controls</b> for that site.</li><li>Turn off <b>Fingerprint noise</b>, then reload.</li></ol>
+<p><b>Why:</b> With Pro, fingerprint noise changes a few canvas pixels, the same few for one site.</p><ol class="steps"><li>Open <b>Site controls</b> for that site.</li><li>Turn off <b>Fingerprint noise</b>, then go back.</li></ol>
 </section>
 <section class="card" id="the-app-says-update-android-system-webview" aria-labelledby="the-app-says-update-android-system-webview-h"><h2 id="the-app-says-update-android-system-webview-h">The app says Update Android System WebView</h2>
 <p><b>Why:</b> Anonymous Atlas shows pages with Android System WebView. Yours is missing, turned off or too old to be safe.</p><ol class="steps"><li>Tap <b>Open Google Play</b> and update Android System WebView (or Android System WebView Beta, Chrome or the provider shown in Settings, WebView check).</li><li>Tap <b>Check again</b>.</li></ol>
@@ -49,22 +79,19 @@
 <p><b>Why:</b> The site's certificate did not check out, so the app stopped. It has no one tap bypass.</p><ol class="steps"><li>Check the date and time of your phone.</li><li>Try another network.</li><li>If it keeps happening, the site is at fault. Do not enter a password.</li></ol>
 </section>
 <section class="card" id="a-download-does-not-start" aria-labelledby="a-download-does-not-start-h"><h2 id="a-download-does-not-start-h">A download does not start</h2>
-<p><b>Why:</b> Only secure (https) downloads work. Downloads are off in a private session.</p><ol class="steps"><li>Open the page in a normal tab and tap the link again.</li><li>Allow Downloads for the Android download manager if your phone asks.</li></ol>
+<p><b>Why:</b> Only secure (https) downloads work. Downloads are off in a private session and while Tor is on.</p><ol class="steps"><li>Open the page in a normal tab, with Tor off, and tap the link again.</li><li>Allow Downloads for the Android download manager if your phone asks.</li></ol>
 </section>
 <section class="card" id="the-page-stopped-or-went-white" aria-labelledby="the-page-stopped-or-went-white-h"><h2 id="the-page-stopped-or-went-white-h">The page stopped or went white</h2>
-<p><b>Why:</b> The page ran out of memory or its WebView process crashed.</p><ol class="steps"><li>Tap the three dots, then <b>Reload</b>.</li><li>Close other tabs. You can keep 12 tabs, and fewer is lighter.</li></ol>
+<p><b>Why:</b> The page ran out of memory or its WebView process crashed.</p><ol class="steps"><li>Pull down, or open the menu and tap <b>Reload</b>.</li><li>Close other tabs. You can keep 12 tabs, and fewer is lighter.</li></ol>
 </section>
 <section class="card" id="the-app-opened-with-no-tabs" aria-labelledby="the-app-opened-with-no-tabs-h"><h2 id="the-app-opened-with-no-tabs-h">The app opened with no tabs</h2>
-<p><b>Why:</b> After three crashes in a row, the app starts bare. Your bookmarks are kept.</p><ol class="steps"><li>Open your bookmarks from the home page or More.</li><li>Report the crash with the steps that led to it.</li></ol>
+<p><b>Why:</b> After three crashes in a row, the app starts bare. Your bookmarks are kept.</p><ol class="steps"><li>Open your bookmarks from the home page or from the menu.</li><li>Report the crash with the steps that led to it.</li></ol>
 </section>
-<section class="card" id="the-unique-defense-says-off-after-i-paid" aria-labelledby="the-unique-defense-says-off-after-i-paid-h"><h2 id="the-unique-defense-says-off-after-i-paid-h">The unique defense says Off after I paid</h2>
-<p><b>Why:</b> Play can take a minute to confirm a payment, or you are on a different Google account.</p><ol class="steps"><li>Tap <b>Settings</b>, then <b>Unique defense</b>, then <b>Restore purchase</b>.</li><li>Check that the Google account in Google Play is the one that paid.</li></ol>
-</section>
-<section class="card" id="a-date-picker-or-a-drawing-tool-looks-wrong-with-the-unique-defense" aria-labelledby="a-date-picker-or-a-drawing-tool-looks-wrong-with-the-unique-defense-h"><h2 id="a-date-picker-or-a-drawing-tool-looks-wrong-with-the-unique-defense-h">A date picker or a drawing tool looks wrong with the unique defense</h2>
-<p><b>Why:</b> The unique look changes a few canvas pixels for that site.</p><ol class="steps"><li>Tap the blue number, then <b>Site controls</b>.</li><li>Turn off <b>Fingerprint noise</b> for that site, then reload.</li></ol>
+<section class="card" id="pro-says-off-after-i-paid" aria-labelledby="pro-says-off-after-i-paid-h"><h2 id="pro-says-off-after-i-paid-h">Pro says Off after I paid</h2>
+<p><b>Why:</b> Play can take a minute to confirm a payment, or you are on a different Google account.</p><ol class="steps"><li>Tap <b>Settings</b>, then <b>Pro</b>, then <b>Restore purchase</b>.</li><li>Check that the Google account in Google Play is the one that paid.</li></ol>
 </section>
 <section class="card" id="a-link-from-another-app-opens-in-another-browser" aria-labelledby="a-link-from-another-app-opens-in-another-browser-h"><h2 id="a-link-from-another-app-opens-in-another-browser-h">A link from another app opens in another browser</h2>
-<p><b>Why:</b> Anonymous Atlas is not your default browser.</p><ol class="steps"><li>Open Android Settings, then <b>Apps</b>, then <b>Default apps</b>.</li><li>Tap <b>Browser app</b> and choose <b>Anonymous Atlas</b>.</li></ol>
+<p><b>Why:</b> Anonymous Atlas is not your default browser.</p><ol class="steps"><li>Open Android Settings, then <b>Apps</b>, then <b>Default apps</b>.</li><li>Tap <b>Browser app</b> and choose <b>Anon Web</b>, the name that the phone shows.</li></ol>
 </section>
 
 </main>

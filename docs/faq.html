@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Questions · Anonymous Atlas</title>
-<meta name="description" content="Answers about Anonymous Atlas: is it anonymous, what it collects, why camera and location are off, WebView and the private session.">
+<meta name="description" content="Answers about Anonymous Atlas: is it anonymous, what it collects, what Pro does, why camera and location are off, WebView and the private session.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Questions · Anonymous Atlas">
-<meta property="og:description" content="Answers about Anonymous Atlas: is it anonymous, what it collects, why camera and location are off, WebView and the private session.">
+<meta property="og:description" content="Answers about Anonymous Atlas: is it anonymous, what it collects, what Pro does, why camera and location are off, WebView and the private session.">
 <meta property="og:image" content="img/shot-1.webp">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="stylesheet" href="style.css">
@@ -24,23 +24,38 @@
 <h1>Questions</h1>
 <div class="underline" aria-hidden="true"></div>
 <p class="lede">Short answers about what Anonymous Atlas does and what it keeps.</p>
+<section class="card" id="what-is-the-app-called" aria-labelledby="what-is-the-app-called-h"><h2 id="what-is-the-app-called-h">What is the app called?</h2>
+<p>On the phone it is called Anon Web. In Google Play it is called Anonymous Private Web Browser. This guide calls it Anonymous Atlas. It is one app.</p>
+</section>
 <section class="card" id="is-anonymous-atlas-anonymous" aria-labelledby="is-anonymous-atlas-anonymous-h"><h2 id="is-anonymous-atlas-anonymous-h">Is Anonymous Atlas anonymous?</h2>
 <p>No. It reduces tracking and fingerprinting. It does not hide your IP address and it is not Tor. The name is a brand. For strong anonymity use Tor Browser.</p>
 </section>
 <section class="card" id="is-it-free" aria-labelledby="is-it-free-h"><h2 id="is-it-free-h">Is it free?</h2>
-<p>Yes. It has no ads and no account. One optional extra, the unique defense, costs 0.99 a month or 19.99 once. Everything else is free.</p>
+<p>Yes. It has no ads and no account. Blocking with the built in filter lists, strict mode, site controls, the private session and your own rules are free. <b>Pro</b> is optional: an identity for every site, Tor through Orbot, more filter lists, lists by link, Refresh all, the daily refresh and the search in the lists. The price is on the Pro page in Settings.</p>
 </section>
-<section class="card" id="what-does-the-unique-defense-do" aria-labelledby="what-does-the-unique-defense-do-h"><h2 id="what-does-the-unique-defense-do-h">What does the unique defense do?</h2>
-<p>It gives each site its own look: a different phone model, Android version, Chrome version, device facts and canvas pixels. The same site always sees the same look. Different sites see different ones, so they cannot match you.</p>
+<section class="card" id="what-does-pro-do" aria-labelledby="what-does-pro-do-h"><h2 id="what-does-pro-do-h">What does Pro do?</h2>
+<p>Each site gets an identity of its own: a different phone model, screen size and canvas pixels. The same site always sees the same identity. Different sites see different ones, so they cannot match you. Pro also unlocks Tor through Orbot and the extra parts of the filter lists. Free stays free, and Pro does not make you anonymous.</p>
 </section>
 <section class="card" id="can-i-cancel-the-subscription" aria-labelledby="can-i-cancel-the-subscription-h"><h2 id="can-i-cancel-the-subscription-h">Can I cancel the subscription?</h2>
-<p>Yes. Open Google Play, then Payments and subscriptions, then Subscriptions. The one time purchase has nothing to cancel.</p>
+<p>Yes. Open Google Play, then Payments and subscriptions, then Subscriptions. Or tap Manage subscription on the Pro page. The lifetime purchase has nothing to cancel.</p>
 </section>
 <section class="card" id="what-does-it-collect" aria-labelledby="what-does-it-collect-h"><h2 id="what-does-it-collect-h">What does it collect?</h2>
 <p>Nothing. It has no server and no analytics. Everything it keeps is on your phone. Read the <a href="privacy.html">privacy policy</a>.</p>
 </section>
+<section class="card" id="does-the-address-bar-send-what-i-type" aria-labelledby="does-the-address-bar-send-what-i-type-h"><h2 id="does-the-address-bar-send-what-i-type-h">Does the address bar send what I type?</h2>
+<p>No. It finishes addresses from a list inside the app, your bookmarks and your open tabs, all on your phone. Only when you open a page or search does the app send a request. <b>Remember sites I type</b> is off by default.</p>
+</section>
 <section class="card" id="why-can-i-not-use-my-camera-microphone-or-location" aria-labelledby="why-can-i-not-use-my-camera-microphone-or-location-h"><h2 id="why-can-i-not-use-my-camera-microphone-or-location-h">Why can I not use my camera, microphone or location?</h2>
 <p>The app never offers them. A site cannot ask, and no switch turns them on. This protects you from sites that read them. Video calls and map location do not work.</p>
+</section>
+<section class="card" id="does-it-block-every-ad" aria-labelledby="does-it-block-every-ad-h"><h2 id="does-it-block-every-ad-h">Does it block every ad?</h2>
+<p>No. It blocks hosts and page parts that its filter lists name, and collapses the space they leave. Some ads get through, and now and then a wanted part is caught. You can allow a host in the page report, and add your own rules in Filters.</p>
+</section>
+<section class="card" id="can-i-use-my-own-filter-lists" aria-labelledby="can-i-use-my-own-filter-lists-h"><h2 id="can-i-use-my-own-filter-lists-h">Can I use my own filter lists?</h2>
+<p>Yes, with Pro: paste the https link of a list in Settings, Filters, Filter lists. It works with lists for uBlock Origin, AdGuard and Adblock Plus, and with hosts files. Free covers the built in lists: take them out, put them back and refresh each one by hand.</p>
+</section>
+<section class="card" id="do-the-filter-lists-update-by-themselves" aria-labelledby="do-the-filter-lists-update-by-themselves-h"><h2 id="do-the-filter-lists-update-by-themselves-h">Do the filter lists update by themselves?</h2>
+<p>Only when you choose. The daily refresh is part of Pro and off until you pick a network. A refresh asks the maker of each list for new rules, and their servers see your address.</p>
 </section>
 <section class="card" id="which-engine-shows-the-pages" aria-labelledby="which-engine-shows-the-pages-h"><h2 id="which-engine-shows-the-pages-h">Which engine shows the pages?</h2>
 <p>Android System WebView, the same part that many apps use. Google Play updates it. The app needs a recent version and tells you when it is too old.</p>
@@ -52,10 +67,13 @@
 <p>It is the number of blocked ads and trackers plus the empty spaces collapsed on this page. Tap it for the report.</p>
 </section>
 <section class="card" id="why-does-a-page-look-narrow" aria-labelledby="why-does-a-page-look-narrow-h"><h2 id="why-does-a-page-look-narrow-h">Why does a page look narrow?</h2>
-<p>Letterboxing shows every page in a common size, so a site cannot read your real screen size. Turn it off for one site in Site controls.</p>
+<p>Letterboxing shows every page in a common size, so a site cannot read your real screen size. Turn it off for one site in Site controls, or turn on Use the whole window in Strict mode.</p>
 </section>
 <section class="card" id="does-the-private-session-leave-no-trace" aria-labelledby="does-the-private-session-leave-no-trace-h"><h2 id="does-the-private-session-leave-no-trace-h">Does the private session leave no trace?</h2>
-<p>It does not promise that. It runs in its own process, keeps no bookmarks or saved tabs, and the Erase key removes cookies, storage and cache. Deletion can finish a moment later.</p>
+<p>It does not promise that. It runs in its own process, keeps no bookmarks or saved tabs, and the bin or Erase private session removes cookies, storage and cache. Deletion can finish a moment later.</p>
+</section>
+<section class="card" id="does-safe-search-stop-adult-pages" aria-labelledby="does-safe-search-stop-adult-pages-h"><h2 id="does-safe-search-stop-adult-pages-h">Does Safe search stop adult pages?</h2>
+<p>No. It asks your search engine to hide adult results. It does not stop anyone from typing an address. <b>Block adult sites</b> blocks the names on a list that the app holds, and no list is complete.</p>
 </section>
 <section class="card" id="does-it-have-extensions-or-sync" aria-labelledby="does-it-have-extensions-or-sync-h"><h2 id="does-it-have-extensions-or-sync-h">Does it have extensions or sync?</h2>
 <p>No. There is no account, so there is no sync.</p>
