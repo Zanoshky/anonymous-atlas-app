@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy · Anonymous Atlas</title>
-<meta name="description" content="How Anonymous Atlas handles your data. No data is collected or shared. Every permission is listed with its reason, and what is outside our control is named.">
+<meta name="description" content="The privacy policy of Anonymous Private Web Browser (Anon Web) by Zanoshky. No data about you is collected or shared. Every permission and every server the app talks to is named.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Privacy policy · Anonymous Atlas">
-<meta property="og:description" content="How Anonymous Atlas handles your data. No data is collected or shared. Every permission is listed with its reason, and what is outside our control is named.">
+<meta property="og:description" content="The privacy policy of Anonymous Private Web Browser (Anon Web) by Zanoshky. No data about you is collected or shared. Every permission and every server the app talks to is named.">
 <meta property="og:image" content="img/shot-1.webp">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="stylesheet" href="style.css">
@@ -23,40 +23,49 @@
 <div class="eyebrow">privacy</div>
 <h1>Privacy policy</h1>
 <div class="underline" aria-hidden="true"></div>
-<p class="lede">Anonymous Atlas collects no data and shares no data. It has no server of its own.</p>
-<p class="lede">Effective 20 December 2026</p>
+<p class="lede">Anon Web collects no data about you and shares none. It has no server of its own.</p>
+<p class="lede">Effective 22 December 2026</p>
+<section class="card" id="app" aria-labelledby="app-h"><h2 id="app-h">This policy is for</h2>
+<p>The Android app <b>Anonymous Private Web Browser</b> on Google Play. On your phone its name is <b>Anon Web</b>, and inside the app and in this guide it is also called Anonymous Atlas. The package is com.zanoshky.anonymousatlas. The developer is <b>Zanoshky</b>, which is Marko Zanoski.</p>
+</section>
 <section class="card" id="promises" aria-labelledby="promises-h"><h2 id="promises-h">Promises</h2>
-<ul class="dots"><li>Anonymous Atlas collects no data and shares no data.</li><li>The app sends nothing about you or your phone to us. We have no server.</li><li>The app has no accounts and no sign in.</li><li>The app shows no ads and uses no advertising identifiers.</li><li>The app has no analytics, no crash reporting library and no tracking library.</li><li>The app has no AI service.</li><li>The app does not sell or share data, because we do not collect any.</li></ul>
+<ul class="dots"><li>Anon Web collects no data about you and shares no data about you.</li><li>The app sends nothing about you or your phone to us. We have no server.</li><li>The app has no accounts and no sign in.</li><li>The app shows no ads and uses no advertising identifiers.</li><li>We put no analytics, no crash reporting and no tracking in the app.</li><li>The app has no AI service.</li><li>The app does not sell data, because we do not collect any.</li></ul>
 </section>
 <section class="card" id="what-stays-on-your-phone" aria-labelledby="what-stays-on-your-phone-h"><h2 id="what-stays-on-your-phone-h">What stays on your phone</h2>
-<p>These things stay on your phone and nowhere else: your settings (look, search engine, Safe Browsing), the switches you set for each site, your bookmarks, the addresses of your open tabs, and a local secret that the app uses to make a different small change for each site. The app seals the bookmarks, the tab addresses and the secret with the Android Keystore. The app turns Android backup off, so none of this goes to a cloud backup or a new phone.</p><p>The private session keeps no bookmarks and no tab addresses. It uses a new secret every time. The Erase key removes its cookies, storage and cache.</p><p>The app does not keep a history of pages.</p>
+<p>These things stay on your phone and nowhere else:</p><ul class="dots"><li>your settings, and the switches and the text size that you set for each site</li><li>your bookmarks and the addresses of your open tabs</li><li>your own block and allow rules, and the filter lists that you load</li><li>a local secret that the app uses to make a different small change for each site</li><li>a count of what the app has blocked</li><li>a sealed copy of the answer from Google Play about your purchase</li></ul><p>The app seals the bookmarks, the tab addresses, your rules and the secret with the Android Keystore. The app turns Android backup off, so none of this goes to a cloud backup or a new phone.</p><p>The private session keeps no bookmarks and no tab addresses. It uses a new secret every time. When you destroy it, the app removes its cookies, storage and cache.</p><p>The app does not keep a history of pages.</p>
 </section>
-<section class="card" id="tor-through-orbot" aria-labelledby="tor-through-orbot-h"><h2 id="tor-through-orbot-h">Tor through Orbot</h2>
-<p>This part is optional and paid. When you turn it on, the app sends page traffic to a Tor proxy that runs on your own phone (Orbot or a similar app). The app does not run Tor itself and sees no traffic that Orbot carries. When you tap <b>Check the connection</b>, the app asks check.torproject.org one question through that proxy. It does not send that question at any other time.</p>
+<section class="card" id="typing" aria-labelledby="typing-h"><h2 id="typing-h">What the address bar uses</h2>
+<p>The address bar can finish what you type. All of this happens on your phone. The app sends nothing while you type. It looks in a list of popular sites that is part of the app, in your bookmarks and in your open tabs. It reads the country code of your mobile network and SIM card, and the languages of your phone, only to put the sites of your country first. This needs no permission, and it does not leave your phone.</p><p><b>Remember sites I type</b> is off until you turn it on. When it is on, the app keeps the names of the sites that you open from the address bar and how often, 200 at most, sealed on your phone. It never keeps the page, the time or your searches, and a private session adds nothing. You can forget one site or all of them. When you turn it off, the app erases the list. You control all of this in Settings, then Address bar.</p>
 </section>
 <section class="card" id="talks" aria-labelledby="talks-h"><h2 id="talks-h">Who the app talks to</h2>
-<p>Anonymous Atlas talks to the sites that you open, and to nobody else. It sends your requests to those sites like any browser. Your search words go to the search engine that you pick. The app has no deal with any search engine.</p><p>The app shows pages with <b>Android System WebView</b>, a Google component that Google Play updates. Two things in it are outside our control:</p><ul class="dots"><li><b>Google Safe Browsing</b> checks pages against a list of harmful pages. Google can see which pages are checked. The app has it on by default. Turn it off in Settings, then Safe Browsing.</li><li><b>WebView usage statistics and crash reports.</b> Android System WebView sends these to Google only for people who share usage and diagnostics with Google in Android settings. Google says they contain system information, feature usage, performance and memory use, and no web addresses, and that each report carries a random token that is not shared between apps. The app turns the usage statistics off for itself. It cannot turn the crash reports off.</li></ul><p>Google Play can check whether an update of the app is ready and can ask you for a rating. The app does not send any data of its own for this.</p>
+<p>Anon Web talks to these places, and to nobody else:</p><ul class="dots"><li><b>The sites that you open.</b> It sends your requests to those sites like any browser. They see your IP address.</li><li><b>The search engine that you pick</b>, when you search. The app has no deal with any search engine.</li><li><b>The makers of filter lists</b>, when a list is loaded or refreshed. The next part explains it.</li><li><b>Google Play</b>, for a purchase, for app updates and for the rating card.</li><li><b>check.torproject.org</b>, when you tap <b>Check the connection</b> on the Tor page.</li></ul><p>The app shows pages with <b>Android System WebView</b>, a Google component that Google Play updates. Two things in it are outside our control:</p><ul class="dots"><li><b>Google Safe Browsing</b> checks pages against a list of harmful pages. Google can see which pages are checked. The app has it on by default. Turn it off in Settings, then Safe Browsing.</li><li><b>WebView usage statistics and crash reports.</b> Android System WebView sends these to Google only for people who share usage and diagnostics with Google in Android settings. Google says they contain system information, feature usage, performance and memory use, and no web addresses, and that each report carries a random token that is not shared between apps. The app turns the usage statistics off for itself. It cannot turn the crash reports off.</li></ul>
+</section>
+<section class="card" id="lists" aria-labelledby="lists-h"><h2 id="lists-h">Filter lists</h2>
+<p>The built in filter lists are part of the app and need no download. The app downloads a list only in these cases:</p><ul class="dots"><li>You refresh a list by hand.</li><li>You load another list, or a list by your own link (Pro).</li><li>You turn on the daily refresh (Pro). It is off until you turn it on, and you choose the network it may use.</li></ul><p>The app then asks the server of the maker of each list for the file. That server sees your IP address, the name of the list and the words AnonWeb-lists, which every copy of the app sends. The app sends nothing about you and nothing about the pages that you open. In Settings, Filters, Filter lists, tap a list to see the server that it comes from. When Tor is on, these requests go through Tor. Each server works under the privacy policy of its owner.</p>
+</section>
+<section class="card" id="tor-through-orbot" aria-labelledby="tor-through-orbot-h"><h2 id="tor-through-orbot-h">Tor through Orbot</h2>
+<p>This part is optional and belongs to Pro. When you turn it on, the app sends page traffic to a Tor proxy that runs on your own phone (Orbot or a similar app). The app does not run Tor itself and sees no traffic that Orbot carries. When you tap <b>Check the connection</b>, the app asks check.torproject.org one question through that proxy. It does not send that question at any other time.</p>
 </section>
 <section class="card" id="permissions" aria-labelledby="permissions-h"><h2 id="permissions-h">Permissions</h2>
-<p>Here is every permission Anonymous Atlas has, and why.</p><p><b>Network.</b> The app uses this to load the pages that you open. It sends no other data.</p><p>The app has no other permission. It does <b>not</b> hold the camera, the microphone or the location permission. A site that asks for them is denied at once, with no prompt. The app asks for no storage permission. Downloads go through the Android download manager. Uploads use the Android file picker.</p>
+<p>Here is every permission that Anon Web has, and why.</p><ul class="dots"><li><b>Internet.</b> To load the pages that you open and the filter lists that you ask for.</li><li><b>Network state.</b> To know if the phone is online. It comes with the Google Play library.</li><li><b>Google Play billing.</b> To buy Pro and to check that it is active.</li></ul><p>The app does <b>not</b> hold the camera, the microphone or the location permission. A site that asks for them is denied at once, with no prompt. The app asks for no storage permission. Downloads go through the Android download manager. Uploads use the Android file picker.</p>
 </section>
 <section class="card" id="payments" aria-labelledby="payments-h"><h2 id="payments-h">Payments</h2>
-<p>The optional unique defense costs 0.99 a month (a subscription) or 19.99 once. Google Play takes the payment and holds the purchase under its own privacy policy. We receive no card details and no personal data. The app asks Google Play only whether the purchase is active, and keeps a sealed copy of the answer on your phone so that it works offline.</p>
+<p>Pro is optional. You can take it as a monthly subscription or pay once. Google Play takes the payment and holds the purchase under its own privacy policy. We receive no card details and no personal data. The app asks Google Play only whether the purchase is active, and keeps a sealed copy of the answer on your phone so that it works offline. The Google Play billing library in the app is made by Google, and it can send Google technical data about how billing works. It knows nothing about the pages that you open.</p>
 </section>
 <section class="card" id="this-guide" aria-labelledby="this-guide-h"><h2 id="this-guide-h">This guide</h2>
 <p>This guide uses no cookies, no analytics and no outside fonts or scripts. GitHub Pages hosts it. GitHub Pages keeps short server logs to run and protect the service. It handles these logs under its own privacy policy.</p>
 </section>
 <section class="card" id="children" aria-labelledby="children-h"><h2 id="children-h">Children</h2>
-<p>Anonymous Atlas is for people 18 and over. It is not directed at children. It collects no personal data from anyone, of any age.</p>
+<p>Anon Web is for people 18 and over. It is not directed at children. It collects no personal data from anyone, of any age.</p>
 </section>
 <section class="card" id="delete-your-data" aria-labelledby="delete-your-data-h"><h2 id="delete-your-data-h">Delete your data</h2>
-<p>Everything Anonymous Atlas keeps is on your phone. If you clear the app's storage in Android settings, this removes all of it. If you uninstall the app, this also removes all of it. Files that you downloaded stay in your Downloads folder until you delete them. There is nothing on our side to delete.</p>
+<p>Everything that Anon Web keeps is on your phone. If you clear the app's storage in Android settings, this removes all of it. If you uninstall the app, this also removes all of it. Files that you downloaded stay in your Downloads folder until you delete them. There is nothing on our side to delete.</p>
 </section>
 <section class="card" id="changes" aria-labelledby="changes-h"><h2 id="changes-h">Changes</h2>
-<p>If this policy changes, we will post the new version on this page with a new effective date.</p>
+<p>If this policy changes, we will post the new version on this page with a new effective date. On 22 December 2026 we named the filter list servers, the address bar and every permission.</p>
 </section>
 <section class="card" id="contact" aria-labelledby="contact-h"><h2 id="contact-h">Contact</h2>
-<p>Questions about privacy: support@zanoski.com (<a href="mailto:support@zanoski.com">write an email</a>)</p>
+<p>Zanoshky, Marko Zanoski. Questions about privacy: support@zanoski.com (<a href="mailto:support@zanoski.com">write an email</a>)</p>
 </section>
 
 </main>

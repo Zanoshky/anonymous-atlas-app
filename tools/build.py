@@ -273,42 +273,63 @@ cl += card('1.0', '<p>First release.</p>' + dots([
 pages['changelog'] = page('changelog', 'What is new', 'Every released version of Anonymous Atlas, newest first.', 'changelog', 'What is new', 'Every released version is listed here, newest first.', cl)
 
 # ---------------------------------------------------------------- privacy
-pv = card('Promises', dots([
-    'Anonymous Atlas collects no data and shares no data.',
+pv = card('This policy is for', '<p>The Android app <b>Anonymous Private Web Browser</b> on Google Play. On your phone its name is <b>Anon Web</b>, and inside the app and in this guide it is also called Anonymous Atlas. The package is com.zanoshky.anonymousatlas. The developer is <b>Zanoshky</b>, which is Marko Zanoski.</p>', 'app')
+pv += card('Promises', dots([
+    'Anon Web collects no data about you and shares no data about you.',
     'The app sends nothing about you or your phone to us. We have no server.',
     'The app has no accounts and no sign in.',
     'The app shows no ads and uses no advertising identifiers.',
-    'The app has no analytics, no crash reporting library and no tracking library.',
+    'We put no analytics, no crash reporting and no tracking in the app.',
     'The app has no AI service.',
-    'The app does not sell or share data, because we do not collect any.']))
-pv += card('What stays on your phone', '<p>These things stay on your phone and nowhere else: your settings (look, search engine, Safe Browsing), the switches you set for each site, your bookmarks, the addresses of your open tabs, and a local secret that the app uses to make a different small change for each site. The app seals the bookmarks, the tab addresses and the secret with the Android Keystore. The app turns Android backup off, so none of this goes to a cloud backup or a new phone.</p><p>The private session keeps no bookmarks and no tab addresses. It uses a new secret every time. The Erase key removes its cookies, storage and cache.</p><p>The app does not keep a history of pages.</p>')
-pv += card('Tor through Orbot', '<p>This part is optional and paid. When you turn it on, the app sends page traffic to a Tor proxy that runs on your own phone (Orbot or a similar app). The app does not run Tor itself and sees no traffic that Orbot carries. When you tap <b>Check the connection</b>, the app asks check.torproject.org one question through that proxy. It does not send that question at any other time.</p>')
-pv += card('Who the app talks to', '<p>Anonymous Atlas talks to the sites that you open, and to nobody else. It sends your requests to those sites like any browser. Your search words go to the search engine that you pick. The app has no deal with any search engine.</p><p>The app shows pages with <b>Android System WebView</b>, a Google component that Google Play updates. Two things in it are outside our control:</p>' + dots([
+    'The app does not sell data, because we do not collect any.']))
+pv += card('What stays on your phone', '<p>These things stay on your phone and nowhere else:</p>' + dots([
+    'your settings, and the switches and the text size that you set for each site',
+    'your bookmarks and the addresses of your open tabs',
+    'your own block and allow rules, and the filter lists that you load',
+    'a local secret that the app uses to make a different small change for each site',
+    'a count of what the app has blocked',
+    'a sealed copy of the answer from Google Play about your purchase']) + '<p>The app seals the bookmarks, the tab addresses, your rules and the secret with the Android Keystore. The app turns Android backup off, so none of this goes to a cloud backup or a new phone.</p><p>The private session keeps no bookmarks and no tab addresses. It uses a new secret every time. When you destroy it, the app removes its cookies, storage and cache.</p><p>The app does not keep a history of pages.</p>')
+pv += card('What the address bar uses', '<p>The address bar can finish what you type. All of this happens on your phone. The app sends nothing while you type. It looks in a list of popular sites that is part of the app, in your bookmarks and in your open tabs. It reads the country code of your mobile network and SIM card, and the languages of your phone, only to put the sites of your country first. This needs no permission, and it does not leave your phone.</p><p><b>Remember sites I type</b> is off until you turn it on. When it is on, the app keeps the names of the sites that you open from the address bar and how often, 200 at most, sealed on your phone. It never keeps the page, the time or your searches, and a private session adds nothing. You can forget one site or all of them. When you turn it off, the app erases the list. You control all of this in Settings, then Address bar.</p>', 'typing')
+pv += card('Who the app talks to', '<p>Anon Web talks to these places, and to nobody else:</p>' + dots([
+    '<b>The sites that you open.</b> It sends your requests to those sites like any browser. They see your IP address.',
+    '<b>The search engine that you pick</b>, when you search. The app has no deal with any search engine.',
+    '<b>The makers of filter lists</b>, when a list is loaded or refreshed. The next part explains it.',
+    '<b>Google Play</b>, for a purchase, for app updates and for the rating card.',
+    '<b>check.torproject.org</b>, when you tap <b>Check the connection</b> on the Tor page.']) + '<p>The app shows pages with <b>Android System WebView</b>, a Google component that Google Play updates. Two things in it are outside our control:</p>' + dots([
     '<b>Google Safe Browsing</b> checks pages against a list of harmful pages. Google can see which pages are checked. The app has it on by default. Turn it off in Settings, then Safe Browsing.',
-    '<b>WebView usage statistics and crash reports.</b> Android System WebView sends these to Google only for people who share usage and diagnostics with Google in Android settings. Google says they contain system information, feature usage, performance and memory use, and no web addresses, and that each report carries a random token that is not shared between apps. The app turns the usage statistics off for itself. It cannot turn the crash reports off.']) + '<p>Google Play can check whether an update of the app is ready and can ask you for a rating. The app does not send any data of its own for this.</p>', 'talks')
-pv += card('Permissions', '<p>Here is every permission Anonymous Atlas has, and why.</p><p><b>Network.</b> The app uses this to load the pages that you open. It sends no other data.</p><p>The app has no other permission. It does <b>not</b> hold the camera, the microphone or the location permission. A site that asks for them is denied at once, with no prompt. The app asks for no storage permission. Downloads go through the Android download manager. Uploads use the Android file picker.</p>', 'permissions')
-pv += card('Payments', '<p>The optional unique defense costs 0.99 a month (a subscription) or 19.99 once. Google Play takes the payment and holds the purchase under its own privacy policy. We receive no card details and no personal data. The app asks Google Play only whether the purchase is active, and keeps a sealed copy of the answer on your phone so that it works offline.</p>')
+    '<b>WebView usage statistics and crash reports.</b> Android System WebView sends these to Google only for people who share usage and diagnostics with Google in Android settings. Google says they contain system information, feature usage, performance and memory use, and no web addresses, and that each report carries a random token that is not shared between apps. The app turns the usage statistics off for itself. It cannot turn the crash reports off.']), 'talks')
+pv += card('Filter lists', '<p>The built in filter lists are part of the app and need no download. The app downloads a list only in these cases:</p>' + dots([
+    'You refresh a list by hand.',
+    'You load another list, or a list by your own link (Pro).',
+    'You turn on the daily refresh (Pro). It is off until you turn it on, and you choose the network it may use.']) + '<p>The app then asks the server of the maker of each list for the file. That server sees your IP address, the name of the list and the words AnonWeb-lists, which every copy of the app sends. The app sends nothing about you and nothing about the pages that you open. In Settings, Filters, Filter lists, tap a list to see the server that it comes from. When Tor is on, these requests go through Tor. Each server works under the privacy policy of its owner.</p>', 'lists')
+pv += card('Tor through Orbot', '<p>This part is optional and belongs to Pro. When you turn it on, the app sends page traffic to a Tor proxy that runs on your own phone (Orbot or a similar app). The app does not run Tor itself and sees no traffic that Orbot carries. When you tap <b>Check the connection</b>, the app asks check.torproject.org one question through that proxy. It does not send that question at any other time.</p>')
+pv += card('Permissions', '<p>Here is every permission that Anon Web has, and why.</p>' + dots([
+    '<b>Internet.</b> To load the pages that you open and the filter lists that you ask for.',
+    '<b>Network state.</b> To know if the phone is online. It comes with the Google Play library.',
+    '<b>Google Play billing.</b> To buy Pro and to check that it is active.']) + '<p>The app does <b>not</b> hold the camera, the microphone or the location permission. A site that asks for them is denied at once, with no prompt. The app asks for no storage permission. Downloads go through the Android download manager. Uploads use the Android file picker.</p>', 'permissions')
+pv += card('Payments', '<p>Pro is optional. You can take it as a monthly subscription or pay once. Google Play takes the payment and holds the purchase under its own privacy policy. We receive no card details and no personal data. The app asks Google Play only whether the purchase is active, and keeps a sealed copy of the answer on your phone so that it works offline. The Google Play billing library in the app is made by Google, and it can send Google technical data about how billing works. It knows nothing about the pages that you open.</p>')
 pv += card('This guide', '<p>This guide uses no cookies, no analytics and no outside fonts or scripts. GitHub Pages hosts it. GitHub Pages keeps short server logs to run and protect the service. It handles these logs under its own privacy policy.</p>')
-pv += card('Children', '<p>Anonymous Atlas is for people 18 and over. It is not directed at children. It collects no personal data from anyone, of any age.</p>')
-pv += card('Delete your data', '<p>Everything Anonymous Atlas keeps is on your phone. If you clear the app\'s storage in Android settings, this removes all of it. If you uninstall the app, this also removes all of it. Files that you downloaded stay in your Downloads folder until you delete them. There is nothing on our side to delete.</p>')
-pv += card('Changes', '<p>If this policy changes, we will post the new version on this page with a new effective date.</p>')
-pv += card('Contact', '<p>Questions about privacy: support@zanoski.com (<a href="mailto:support@zanoski.com">write an email</a>)</p>')
-pages['privacy'] = page('privacy', 'Privacy policy', 'How Anonymous Atlas handles your data. No data is collected or shared. Every permission is listed with its reason, and what is outside our control is named.', 'privacy', 'Privacy policy', 'Anonymous Atlas collects no data and shares no data. It has no server of its own.', pv, '\n<p class="lede">Effective 20 December 2026</p>')
+pv += card('Children', '<p>Anon Web is for people 18 and over. It is not directed at children. It collects no personal data from anyone, of any age.</p>')
+pv += card('Delete your data', '<p>Everything that Anon Web keeps is on your phone. If you clear the app\'s storage in Android settings, this removes all of it. If you uninstall the app, this also removes all of it. Files that you downloaded stay in your Downloads folder until you delete them. There is nothing on our side to delete.</p>')
+pv += card('Changes', '<p>If this policy changes, we will post the new version on this page with a new effective date. On 22 December 2026 we named the filter list servers, the address bar and every permission.</p>')
+pv += card('Contact', '<p>Zanoshky, Marko Zanoski. Questions about privacy: support@zanoski.com (<a href="mailto:support@zanoski.com">write an email</a>)</p>')
+pages['privacy'] = page('privacy', 'Privacy policy', 'The privacy policy of Anonymous Private Web Browser (Anon Web) by Zanoshky. No data about you is collected or shared. Every permission and every server the app talks to is named.', 'privacy', 'Privacy policy', 'Anon Web collects no data about you and shares none. It has no server of its own.', pv, '\n<p class="lede">Effective 22 December 2026</p>')
 
 # ---------------------------------------------------------------- terms
-tm = card('Who makes it', '<p>Marko Zanoski made Anonymous Atlas. You can write to support@zanoski.com.</p>')
+tm = card('Who makes it', '<p>Marko Zanoski (developer name Zanoshky) makes the Android app Anonymous Private Web Browser, called Anon Web on your phone and Anonymous Atlas in this guide. You can write to support@zanoski.com.</p>')
 tm += card('Using the app', dots([
-    'Anonymous Atlas is free. It has no ads and no account.',
+    'The app is free to use. It has no ads and no account.',
     'You may use it for any lawful purpose. You are responsible for what you open and download.',
     'The app reduces tracking and fingerprinting. It does not make you anonymous. It does not hide your IP address. It is not Tor. Do not rely on it where your safety depends on anonymity.',
     'Blocking can make a page look wrong or stop it working. Site controls let you loosen one site.',
+    'The filter lists are made by other people and have their own licences. We do not control what they block.',
     'The app shows pages with Android System WebView. You need a recent version for the app to browse.',
-    'The optional unique defense is a subscription at 0.99 a month or a one time purchase at 19.99, paid through Google Play. A subscription renews every month until you cancel it in Google Play. Refunds follow the Google Play rules.',
+    'Pro is optional: a monthly subscription, or one payment for good, paid through Google Play. The price is on the Pro page before you pay. A subscription renews every month until you cancel it in Google Play. Refunds follow the Google Play rules.',
     'The private session does not promise that no trace is left.']))
 tm += card('No warranty', '<p>The app is provided as it is, without a warranty. To the extent that the law allows, Marko Zanoski is not liable for any loss that comes from using the app. Your legal rights as a consumer stay as they are.</p>')
-tm += card('Rights', '<p>The Anonymous Atlas app is proprietary. The text and images of this guide are under CC BY 4.0. Names of other products belong to their owners. Anonymous Atlas is not affiliated with Google, Mozilla, Brave or Tor.</p>')
+tm += card('Rights', '<p>The app is proprietary. The text and images of this guide are under CC BY 4.0. Names of other products belong to their owners. The app is not affiliated with Google, Mozilla, Brave or Tor.</p>')
 tm += card('Changes', '<p>If these terms change, we will post the new version on this page with a new effective date.</p>')
-pages['terms'] = page('terms', 'Terms and conditions', 'The terms for using Anonymous Atlas: it reduces tracking, it does not make you anonymous, and blocking can change how a page looks.', 'terms', 'Terms and conditions', 'It reduces tracking. It does not make you anonymous.', tm, '\n<p class="lede">Effective 20 December 2026</p>')
+pages['terms'] = page('terms', 'Terms and conditions', 'The terms for using Anonymous Private Web Browser (Anon Web): it reduces tracking, it does not make you anonymous, and blocking can change how a page looks.', 'terms', 'Terms and conditions', 'It reduces tracking. It does not make you anonymous.', tm, '\n<p class="lede">Effective 22 December 2026</p>')
 
 bad = []
 for name, html in pages.items():
