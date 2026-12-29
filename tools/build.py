@@ -190,12 +190,13 @@ g += card('Filters and filter lists', '<p>Open <b>Settings</b>, then <b>Filters<
     'Pro adds more lists, by language and topic, <b>Add a list by link</b> (an https link to a list for uBlock Origin, AdGuard or Adblock Plus, or a hosts file), <b>Refresh all</b>, the <b>Daily refresh</b> and the search in the lists. A list that you added stays on the phone, unread, when Pro ends.',
     '<b>Daily refresh</b> is off until you choose a network: <b>Wi-Fi only</b>, <b>Wi-Fi and mobile data</b> (not while roaming) or <b>Any network</b>.']) + '<p>Each list belongs to its makers and has its own licence. The app keeps the rules it can apply exactly and leaves the rest out. Filter lists reduce ads and tracking. They cannot block everything.</p>', 'filters')
 g += card('Cookie notices', '<p>Open <b>Settings</b>, then <b>Cookie notices</b>.</p>' + dots([
-    '<b>Reject all</b> (default): presses the reject button of a cookie notice, never accept. A notice with no reject button is hidden.',
+    '<b>Reject all</b> (default): presses the reject button of a cookie notice, or the one for only essential cookies. It never accepts all. A notice with no such button is hidden.',
     '<b>Hide only</b>: hides the notice and gives the page its scroll back.',
     '<b>Leave alone</b>: you answer every notice yourself.']) + '<p>It works for the common notice systems and for plain notices with a reject button. A few notices cannot be pressed by the app. The same switch hides the "open the app" prompts of some sites. Open pages change on the next load. A private session follows your choice from the moment it starts.</p>', 'cookies')
 g += card('Safe search and adult sites', '<p>Open <b>Settings</b>, then <b>Safe search and adult sites</b>.</p>' + dots([
     '<b>Safe search</b>: Off, Moderate or Strict. The app asks your search engine to hide adult results when you search from the address bar. It works with DuckDuckGo, Startpage, Brave Search and Mojeek. Ecosia is not covered: set it on Ecosia itself. It only filters the results that the engine shows. It does not stop anyone from typing an address.',
-    '<b>Block adult sites</b>: off by default. It blocks adult site names from a list inside the app, for pages and for what they load. A blocked address shows a note instead of the page. The list is not complete, and no list is. To allow one site, add it under <b>Your rules</b> on the Filters page.']), 'family')
+    '<b>Block adult sites</b>: off by default. It blocks adult site names from a list inside the app, for pages and for what they load. A blocked address shows a note instead of the page. The list is not complete, and no list is. To allow one site, add it under <b>Your rules</b> on the Filters page.',
+    '<b>I am 18 or older</b>: off by default. Turn it on only if you are 18 or older. The app then answers the age question of adult sites for you, on the sites that it knows and only where the button itself says 18. It never agrees to the terms of a site, and it does nothing where a site wants an ID or another check. A private session follows your choice from the moment it starts.']), 'family')
 g += card('Pro', '<p>Pro is optional. Open <b>Settings</b>, then <b>Pro</b>.</p>' + dots([
     '<b>An identity for every site</b>: each site sees its own phone model and screen size and its own small change in canvas pixels. Visit a site again and it sees the same identity. Visit another site and it sees a different one. The language and the screen density stay real, because the page and its request headers must agree.',
     '<b>Tor through Orbot</b>: a guided setup that sends every page through Tor.',
@@ -225,7 +226,7 @@ g += card('Settings', '<p>The rows are in this order.</p><table><thead><tr><th>R
     ('Address bar', 'Whether the bar finishes what you type, and from where'),
     ('Filters', 'The filter lists, your own rules, aggressive blocking and the refresh'),
     ('Safe search', 'Safe search for your search engine'),
-    ('Adult sites', 'A switch to block adult sites'),
+    ('Adult sites', 'A switch to block adult sites, and one that answers their age question'),
     ('Cookie notices', 'Reject all (default), Hide only or Leave alone. The same choice hides "open the app" prompts'),
     ('Safe Browsing', 'Turn Google Safe Browsing on or off'),
     ('Private session', 'What the private session keeps and removes, and a key to open one'),
@@ -273,6 +274,7 @@ recipes = [
     ('Refresh the lists every day (Pro)', ['Tap <b>Settings</b>, then <b>Filters</b>.', 'Tap <b>Daily refresh</b> and choose a network.']),
     ('Turn on Safe search', ['Tap <b>Settings</b>, then <b>Safe search</b>.', 'Tap the row and choose <b>Moderate</b> or <b>Strict</b>.']),
     ('Block adult sites', ['Tap <b>Settings</b>, then <b>Adult sites</b>.', 'Turn on <b>Block adult sites</b>.']),
+    ('Answer the age question of adult sites once', ['Tap <b>Settings</b>, then <b>Adult sites</b>.', 'Turn on <b>I am 18 or older</b>, if you are.', 'Load the page again.']),
     ('Change what happens to cookie notices', ['Tap <b>Settings</b>, then <b>Cookie notices</b>.', 'Tap <b>Reject all</b>, <b>Hide only</b> or <b>Leave alone</b>.']),
     ('Get Pro', ['Tap <b>Settings</b>, then <b>Pro</b>.', 'Tap <b>Get Pro</b> for a month, or <b>Lifetime</b>. The price is on that page.', 'Confirm in Google Play. The page reloads with its own identity.']),
     ('Give every site a new identity (Pro)', ['Tap <b>Settings</b>, then <b>Pro</b>.', 'Tap <b>Make new identity</b>.']),
@@ -359,7 +361,13 @@ rep += card('What to include', dots(['The app version: Settings, then About Anon
 pages['report'] = page('report', 'Report a bug', 'How to report a bug or ask for a feature in Anonymous Atlas, and what to include.', 'report', 'Report a bug', 'Tell us what happened. A few details help us find the cause.', rep)
 
 # ---------------------------------------------------------------- changelog
-cl = card('1.43', '<p>The main things since 1.36. Google Play can take some days to offer it to you.</p>' + dots([
+cl = card('1.46', '<p>The main things since 1.43. Google Play can take some days to offer it to you.</p>' + dots([
+    'Settings, Adult sites: say once that you are 18 or older, and the app answers the age question for you. Off until you turn it on',
+    'More cookie notices are answered with only essential cookies, also in French, Spanish, Italian, Dutch, Polish and Portuguese',
+    'Cookie notices at the end of long pages are found',
+    'Fewer ads and forced waits around videos',
+    'Empty ad sections close up on more pages']), 'v1-46')
+cl += card('1.43', '<p>The main things since 1.36.</p>' + dots([
     'A new light look in blue and white, and shorter rows in Settings',
     'Anonymous session (Pro): every page through Tor, or none. It saves nothing',
     'The private session saves nothing and never uses Tor, also when the Tor switch is on',
@@ -407,7 +415,7 @@ pv += card('Promises', dots([
     'The app has no AI service.',
     'The app does not sell data, because we do not collect any.']))
 pv += card('What stays on your phone', '<p>These things stay on your phone and nowhere else:</p>' + dots([
-    'your settings, and the switches and the text size that you set for each site',
+    'your settings, and the switches and the text size that you set for each site. One of the settings is I am 18 or older. It is off until you turn it on. The app does not send it to us. An adult site learns it only because the app presses the button on its page for you',
     'your bookmarks and the addresses of your open tabs',
     'your own block and allow rules, and the filter lists that you load',
     'a local secret that the app uses to make a different small change for each site',
@@ -437,7 +445,7 @@ pv += card('Payments', '<p>Pro is optional. You can take it as a monthly subscri
 pv += card('This guide', '<p>This guide uses no cookies, no analytics and no outside fonts or scripts. GitHub Pages hosts it. GitHub Pages keeps short server logs to run and protect the service. It handles these logs under its own privacy policy.</p>')
 pv += card('Children', '<p>Anon Web is for people 18 and over. It is not directed at children. It collects no personal data from anyone, of any age.</p>')
 pv += card('Delete your data', '<p>Everything that Anon Web keeps is on your phone. If you clear the app\'s storage in Android settings, this removes all of it. If you uninstall the app, this also removes all of it. Files that you downloaded stay in your Downloads folder until you delete them. There is nothing on our side to delete.</p>')
-pv += card('Changes', '<p>If this policy changes, we will post the new version on this page with a new effective date. On 29 December 2026 we added the anonymous session, its Tor check and the debug bundle. On 22 December 2026 we named the filter list servers, the address bar and every permission.</p>')
+pv += card('Changes', '<p>If this policy changes, we will post the new version on this page with a new effective date. On 29 December 2026 we added the anonymous session, its Tor check, the debug bundle and the I am 18 or older switch. On 22 December 2026 we named the filter list servers, the address bar and every permission.</p>')
 pv += card('Contact', '<p>Zanoshky, Marko Zanoski. Questions about privacy: support@zanoski.com (<a href="mailto:support@zanoski.com">write an email</a>)</p>')
 pages['privacy'] = page('privacy', 'Privacy policy', 'The privacy policy of Anonymous Private Web Browser (Anon Web) by Zanoshky. No data about you is collected or shared. Every permission and every server the app talks to is named.', 'privacy', 'Privacy policy', 'Anon Web collects no data about you and shares none. It has no server of its own.', pv, '\n<p class="lede">Effective 29 December 2026</p>')
 
