@@ -198,7 +198,7 @@ g += card('Safe search and adult sites', '<p>Open <b>Settings</b>, then <b>Safe 
     '<b>Block adult sites</b>: off by default. It blocks adult site names from a list inside the app, for pages and for what they load. A blocked address shows a note instead of the page. The list is not complete, and no list is. To allow one site, add it under <b>Your rules</b> on the Filters page.',
     '<b>I am 18 or older</b>: off by default. Turn it on only if you are 18 or older. The app then answers the age question of adult sites for you, on the sites that it knows and only where the button itself says 18. It never agrees to the terms of a site, and it does nothing where a site wants an ID or another check. A private session follows your choice from the moment it starts.']), 'family')
 g += card('Pro', '<p>Pro is optional. Open <b>Settings</b>, then <b>Pro</b>.</p>' + dots([
-    '<b>An identity for every site</b>: each site sees its own phone model and screen size and its own small change in canvas pixels. Visit a site again and it sees the same identity. Visit another site and it sees a different one. The language and the screen density stay real, because the page and its request headers must agree.',
+    '<b>An identity for every site</b>: each site sees its own device model and screen size and its own small change in canvas pixels. On a tablet or an open foldable the identity is a tablet, so pages use the wide screen. Visit a site again and it sees the same identity. Visit another site and it sees a different one. The language and the screen density stay real, because the page and its request headers must agree.',
     '<b>Tor through Orbot</b>: a guided setup that sends every page through Tor.',
     '<b>Anonymous session</b>: a session that saves nothing and loads pages through Tor or not at all.',
     '<b>More filter lists</b>, <b>lists by link</b>, <b>Refresh all</b>, the <b>Daily refresh</b> and the <b>search in the lists</b>.']) + '<p>Choose <b>Get Pro for ... a month</b> or <b>Lifetime for ..., once</b>. The price is on the Pro page, as Google Play shows it for your country. Google Play takes the payment. No account. The subscription renews every month and you cancel it in Google Play, or tap <b>Manage subscription</b>. The lifetime purchase is yours for good. Tap <b>Restore purchase</b> on a new phone. A payment that is still open shows as pending and turns on when Google Play confirms it.</p>' + dots([
@@ -332,7 +332,7 @@ q = [
     ('What is the app called?', 'On the phone it is called Anon Web. In Google Play it is called Anonymous Private Web Browser. This guide calls it Anonymous Atlas. It is one app.'),
     ('Is Anonymous Atlas anonymous?', 'No. It reduces tracking and fingerprinting. It does not hide your IP address and it is not Tor. The name is a brand. For strong anonymity use Tor Browser.'),
     ('Is it free?', 'Yes. It has no ads and no account. Blocking with the built in filter lists, strict mode, site controls, the private session and your own rules are free. <b>Pro</b> is optional: an identity for every site, Tor through Orbot, the anonymous session, more filter lists, lists by link, Refresh all, the daily refresh and the search in the lists. The price is on the Pro page in Settings.'),
-    ('What does Pro do?', 'Each site gets an identity of its own: a different phone model, screen size and canvas pixels. The same site always sees the same identity. Different sites see different ones, so they cannot match you. Pro also unlocks Tor through Orbot, the anonymous session and the extra parts of the filter lists. Free stays free, and Pro does not make you anonymous.'),
+    ('What does Pro do?', 'Each site gets an identity of its own: a different device model, screen size and canvas pixels. The same site always sees the same identity. Different sites see different ones, so they cannot match you. Pro also unlocks Tor through Orbot, the anonymous session and the extra parts of the filter lists. Free stays free, and Pro does not make you anonymous.'),
     ('Can I cancel the subscription?', 'Yes. Open Google Play, then Payments and subscriptions, then Subscriptions. Or tap Manage subscription on the Pro page. The lifetime purchase has nothing to cancel.'),
     ('What does it collect?', 'Nothing. It has no server and no analytics. Everything it keeps is on your phone. Read the <a href="privacy.html">privacy policy</a>.'),
     ('Does the address bar send what I type?', 'No. It finishes addresses from a list inside the app, your bookmarks and your open tabs, all on your phone. Only when you open a page or search does the app send a request. <b>Remember sites I type</b> is off by default.'),
@@ -362,7 +362,11 @@ rep += card('What to include', dots(['The app version: Settings, then About Anon
 pages['report'] = page('report', 'Report a bug', 'How to report a bug or ask for a feature in Anonymous Atlas, and what to include.', 'report', 'Report a bug', 'Tell us what happened. A few details help us find the cause.', rep)
 
 # ---------------------------------------------------------------- changelog
-cl = card('1.47', '<p>The main things since 1.43. Google Play can take some days to offer it to you.</p>' + dots([
+cl = card('1.48', '<p>Google Play can take some days to offer it to you.</p>' + dots([
+    'Fixed: with Pro on a tablet, pages showed as a narrow column. They fill the screen now',
+    'Fixed: the same narrow column with Pro on a phone held sideways',
+    'With Pro, an open foldable shows wide pages too']), 'v1-48')
+cl += card('1.47', '<p>The main things since 1.43.</p>' + dots([
     'Settings, Adult sites: say once that you are 18 or older, and the app answers the age question for you. Off until you turn it on',
     'More cookie notices are answered with only essential cookies, also in French, Spanish, Italian, Dutch, Polish and Portuguese',
     'Cookie notices at the end of long pages are found',
