@@ -116,8 +116,8 @@ home += card('What it does', '<div class="two"><div><h3>Always on</h3>' + dots([
     'Bookmarks and open tabs, sealed on your phone',
     'An erasable private session in its own process',
     'Light, Dark or Black look',
-    'Pro: an identity of its own on every site, and Tor through Orbot']) + '</div></div>', 'does')
-home += card('Free, with an optional Pro', '<p>Anonymous Atlas is free. It has no ads and no account. Blocking with the built in filter lists, strict mode, site controls, the private session and your own rules are free for everyone.</p><p><b>Pro</b> is optional. It gives every site an identity of its own, Tor through Orbot, more filter lists, lists by link, Refresh all, the daily refresh and the search in the lists. You can pay by the month or once. Pay in Google Play, no account. The price is on the Pro page in Settings.</p>', 'free')
+    'Pro: an identity of its own on every site, Tor through Orbot, and an anonymous session that loads pages through Tor or not at all']) + '</div></div>', 'does')
+home += card('Free, with an optional Pro', '<p>Anonymous Atlas is free. It has no ads and no account. Blocking with the built in filter lists, strict mode, site controls, the private session and your own rules are free for everyone.</p><p><b>Pro</b> is optional. It gives every site an identity of its own, Tor through Orbot, the anonymous session, more filter lists, lists by link, Refresh all, the daily refresh and the search in the lists. You can pay by the month or once. Pay in Google Play, no account. The price is on the Pro page in Settings.</p>', 'free')
 home += card('What it cannot do', '<p>Android WebView is a page drawing part. It is not a full browser engine, so some limits are permanent. Anonymous Atlas does not hide your IP address. It does not stop every tracker or every fingerprint. It cannot make a private session leave no trace. The page report lists what stays open on each page. Tor through Orbot sends pages through Tor, but it is not the Tor Browser. For strong anonymity use Tor Browser.</p>', 'limits')
 home += card('The guide', '''<table><thead><tr><th>Page</th><th>What is in it</th></tr></thead><tbody>
 <tr><td><a href="guide.html">Guide</a></td><td>Every screen, in order</td></tr>
@@ -134,8 +134,8 @@ g = ''
 g += card('The screen', '<p>The top bar has three parts: the blue <b>number</b> (the page report), the <b>address bar</b> and the <b>More</b> key (three dots). Nothing sits under the page: it has the whole screen below the top bar.</p>' + dots([
     'The address bar opens a page when you type an address, and searches when you type words.',
     'The blue number adds the blocked ads and trackers to the collapsed spaces on this page.',
-    'The menu (three dots) has New tab, Tabs, Add bookmark, Share page, Reload, Find in page, Site controls, Bookmarks, Private session and Settings. The rows that belong to a page show only when a page is open. Add bookmark and Share page need an https page.',
-    'In a private session the top left key is a grey bin, and the menu has Page report and Erase private session.']), 'screen')
+    'The menu (three dots) has New tab, Tabs, Add bookmark, Share page, Reload, Find in page, Site controls, Bookmarks, Private session, Anonymous session and Settings. The rows that belong to a page show only when a page is open. Add bookmark and Share page need an https page.',
+    'In a private session the top left key is a grey bin, and the menu has Page report and Erase private session. An anonymous session has the same bin.']), 'screen')
 g += card('Open a page', steps([
     'Tap the address bar and type an address or words.',
     'Tap Go on the keyboard.',
@@ -158,7 +158,7 @@ g += card('Find in page', steps([
     'Type the word. The bar shows which match you are at and how many there are.',
     'Tap the arrows for the previous or the next match. Tap the cross to close.']), 'find')
 g += card('Long press on links and images', '<p>Press and hold a link, an image, an email address or a phone number. A sheet opens. Press and hold plain text to select it, as in any browser.</p>' + dots([
-    'A link: <b>Open in new tab</b>, <b>Open in private</b> (not inside a private session), <b>Copy link</b> and <b>Share link</b>. The copy and the share leave out link tags such as utm_source.',
+    'A link: <b>Open in new tab</b>, <b>Open in private</b> (not while the Tor switch is on), <b>Open in anonymous session</b>, <b>Copy link</b> and <b>Share link</b>. The copy and the share leave out link tags such as utm_source.',
     'An image: <b>Save image</b>, <b>Open image in new tab</b>, <b>Copy image link</b> and <b>Share image link</b>. Saved images go to your Downloads folder. Saving is off in a private session.',
     'An email address or a phone number: <b>Open in another app</b>, and a key to copy it.']), 'press')
 g += card('Pop-ups and pages that stop', '<p>The app draws these questions itself. A page cannot imitate them.</p>' + dots([
@@ -199,6 +199,7 @@ g += card('Safe search and adult sites', '<p>Open <b>Settings</b>, then <b>Safe 
 g += card('Pro', '<p>Pro is optional. Open <b>Settings</b>, then <b>Pro</b>.</p>' + dots([
     '<b>An identity for every site</b>: each site sees its own phone model and screen size and its own small change in canvas pixels. Visit a site again and it sees the same identity. Visit another site and it sees a different one. The language and the screen density stay real, because the page and its request headers must agree.',
     '<b>Tor through Orbot</b>: a guided setup that sends every page through Tor.',
+    '<b>Anonymous session</b>: a session that saves nothing and loads pages through Tor or not at all.',
     '<b>More filter lists</b>, <b>lists by link</b>, <b>Refresh all</b>, the <b>Daily refresh</b> and the <b>search in the lists</b>.']) + '<p>Choose <b>Get Pro for ... a month</b> or <b>Lifetime for ..., once</b>. The price is on the Pro page, as Google Play shows it for your country. Google Play takes the payment. No account. The subscription renews every month and you cancel it in Google Play, or tap <b>Manage subscription</b>. The lifetime purchase is yours for good. Tap <b>Restore purchase</b> on a new phone. A payment that is still open shows as pending and turns on when Google Play confirms it.</p>' + dots([
     'With Pro on, tap <b>Make new identity</b> to give every site a fresh identity. Open pages update when they load again.',
     'In Site controls, <b>Fingerprint noise</b> turns the canvas change off for one site. Turn it off if a date picker or a drawing tool looks wrong.',
@@ -210,23 +211,31 @@ g += card('Tabs and bookmarks', dots([
 g += card('Private session', steps([
     'Open the menu, then <b>Private session</b>. A tinted bar shows that you are in a private session.',
     'Browse. It has its own tabs, cookies and storage. It keeps no bookmarks and no saved tabs. Downloads are off. It has no Site controls.',
-    'Tap the grey bin at the top left. One tap destroys the session: it closes every private tab and removes cookies, storage and cache.']) + '<p>From a normal tab you can also long press a link, then tap <b>Open in private</b>. Deletion can finish a moment later. The private session does not promise that no trace is left.</p>', 'private')
+    'Tap the grey bin at the top left. One tap destroys the session: it closes every private tab and removes cookies, storage and cache.']) + '<p>From a normal tab you can also long press a link, then tap <b>Open in private</b>. Deletion can finish a moment later. The private session does not promise that no trace is left.</p><p>A private session never uses Tor, also when the Tor switch is on. Sites see your IP address. For pages through Tor, open an <a href="#anonymous">anonymous session</a>.</p>', 'private')
+g += card('Anonymous session', '<p>This session is part of <a href="#pro">Pro</a>. Every page goes through Tor, or it does not load.</p>' + steps([
+    'Open the menu, then <b>Anonymous session</b>. If something is missing, a page with three steps opens: get Orbot, start Orbot, and Pro. The steps tick by themselves.',
+    'Tap <b>Start anonymous session</b>. The app asks the Tor Project, through the proxy, if the connection is Tor. No page loads before the answer is yes.',
+    'Browse. If Orbot stops, pages stop too and nothing is sent. They go on when Tor is confirmed again.',
+    'Tap the bin at the top left to erase the session.']) + '<p>It saves no history, bookmarks, tabs, typed sites or downloads. Downloads, Safe Browsing and links that open other apps are off, because they would not go through Tor. It cannot make you anonymous: a site that you sign in to still knows you. For the strongest anonymity use Tor Browser.</p>', 'anonymous')
 g += card('Settings', '<p>The rows are in this order.</p><table><thead><tr><th>Row</th><th>What it does</th></tr></thead><tbody>' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in [
     ('Look', 'Follow the phone, Light, Dark or Black'),
+    ('How it works', 'A moving picture that shows what happens to a page'),
     ('Strict mode', 'What strict mode does, the switch Use the whole window, and the three things that are never available'),
     ('Search engine', 'DuckDuckGo, Startpage, Brave Search, Mojeek or Ecosia'),
     ('Address bar', 'Whether the bar finishes what you type, and from where'),
     ('Filters', 'The filter lists, your own rules, aggressive blocking and the refresh'),
-    ('Safe search and adult sites', 'Safe search for your search engine, and a switch to block adult sites'),
+    ('Safe search', 'Safe search for your search engine'),
+    ('Adult sites', 'A switch to block adult sites'),
     ('Cookie notices', 'Reject all (default), Hide only or Leave alone. The same choice hides "open the app" prompts'),
     ('Safe Browsing', 'Turn Google Safe Browsing on or off'),
     ('Private session', 'What the private session keeps and removes, and a key to open one'),
+    ('Anonymous session', 'Its three setup steps, and a key to start one (part of Pro)'),
     ('WebView check', 'The WebView provider, its version, and whether it is new enough'),
     ('Pro', 'The optional extras, the keys to get Pro, Make new identity and Restore purchase'),
     ('Tor through Orbot', 'A guided setup that sends every page through Tor (part of Pro)'),
     ('Privacy', 'Each permission, and why, and what is outside our control'),
-    ('Help', 'This guide, the bug report page and the privacy policy'),
-    ('About Anonymous Atlas', 'Version, a coffee link and credits')]) + '</tbody></table>', 'settings')
+    ('Help', 'This guide, the bug report page, the privacy policy and Share debug bundle'),
+    ('About Anonymous Atlas', 'Version and credits')]) + '</tbody></table>', 'settings')
 g += card('Tor through Orbot', steps([
     'Open <b>Settings</b>, then <b>Tor through Orbot</b>. The page lists four steps and ticks each one that the phone can read.',
     '<b>Install Orbot</b>, the free Tor app from The Tor Project (Google Play or F-Droid). The row opens its store page.',
@@ -262,8 +271,8 @@ recipes = [
     ('Block a host of your own', ['Tap <b>Settings</b>, then <b>Filters</b>.', 'Under <b>Your rules</b>, type the host, for example ads.example.com.', 'Tap <b>Block</b>. Reload the page.']),
     ('Add a filter list by link (Pro)', ['Tap <b>Settings</b>, then <b>Filters</b>, then <b>Filter lists</b>.', 'Under <b>Added by you</b>, paste the https link of the list.', 'Tap the plus key.']),
     ('Refresh the lists every day (Pro)', ['Tap <b>Settings</b>, then <b>Filters</b>.', 'Tap <b>Daily refresh</b> and choose a network.']),
-    ('Turn on Safe search', ['Tap <b>Settings</b>, then <b>Safe search and adult sites</b>.', 'Tap <b>Moderate</b> or <b>Strict</b>.']),
-    ('Block adult sites', ['Tap <b>Settings</b>, then <b>Safe search and adult sites</b>.', 'Turn on <b>Block adult sites</b>.']),
+    ('Turn on Safe search', ['Tap <b>Settings</b>, then <b>Safe search</b>.', 'Tap the row and choose <b>Moderate</b> or <b>Strict</b>.']),
+    ('Block adult sites', ['Tap <b>Settings</b>, then <b>Adult sites</b>.', 'Turn on <b>Block adult sites</b>.']),
     ('Change what happens to cookie notices', ['Tap <b>Settings</b>, then <b>Cookie notices</b>.', 'Tap <b>Reject all</b>, <b>Hide only</b> or <b>Leave alone</b>.']),
     ('Get Pro', ['Tap <b>Settings</b>, then <b>Pro</b>.', 'Tap <b>Get Pro</b> for a month, or <b>Lifetime</b>. The price is on that page.', 'Confirm in Google Play. The page reloads with its own identity.']),
     ('Give every site a new identity (Pro)', ['Tap <b>Settings</b>, then <b>Pro</b>.', 'Tap <b>Make new identity</b>.']),
@@ -272,6 +281,7 @@ recipes = [
     ('Switch to the Black look', ['Tap <b>Settings</b>, then <b>Look</b>.', 'Tap <b>Black</b>.']),
     ('Send every page through Tor (Pro)', ['Tap <b>Settings</b>, then <b>Tor through Orbot</b>.', 'Follow the four steps: install Orbot, start it, turn on <b>Send pages through Tor</b>, then <b>Check the connection</b>.']),
     ('Browse in a private session', ['Open the menu, then <b>Private session</b>.', 'Browse.', 'Tap the grey bin at the top left when you finish. One tap destroys the session.']),
+    ('Browse in an anonymous session (Pro)', ['Start Orbot.', 'Open the menu, then <b>Anonymous session</b>.', 'Wait for <b>Tor confirmed</b>, then browse.', 'Tap the bin at the top left when you finish.']),
     ('Save a page for later', ['Open an https page.', 'Open the menu, then <b>Add bookmark</b>.', 'To open it later, open the menu, then <b>Bookmarks</b>.']),
     ('Download a file', ['Tap the file link on an https page.', 'Tap <b>Download</b> on the sheet.', 'Find the file in your Downloads folder.']),
     ('Turn off Google Safe Browsing', ['Tap <b>Settings</b>, then <b>Safe Browsing</b>.', 'Turn the switch off. New tabs follow the change.']),
@@ -298,12 +308,13 @@ fixes = [
     ('A cookie notice stays on the page', 'A few notices have no button that the app can press, or sit in a part of the page that it cannot reach.', ['Tap the button of the notice yourself.', 'Or open <b>Settings</b>, <b>Cookie notices</b>, and choose <b>Hide only</b>.']),
     ('A site keeps showing dialogs', 'The page sends one message after another.', ['Tap <b>Stop this site\'s dialogs</b> on the sheet.']),
     ('The page says This page is not responding', 'The page is busy and does not react to touch.', ['Tap <b>Wait</b> to give it time.', 'Or tap <b>Stop page</b>. Your other tabs load again when you open them.']),
-    ('An address shows a note instead of the page', '<b>Block adult sites</b> is on, and the address is on the list.', ['To allow one site, open <b>Settings</b>, <b>Filters</b>, and under <b>Your rules</b> type the host and tap <b>Allow</b>.', 'To turn the block off, open <b>Settings</b>, <b>Safe search and adult sites</b>.']),
+    ('An address shows a note instead of the page', '<b>Block adult sites</b> is on, and the address is on the list.', ['To allow one site, open <b>Settings</b>, <b>Filters</b>, and under <b>Your rules</b> type the host and tap <b>Allow</b>.', 'To turn the block off, open <b>Settings</b>, <b>Adult sites</b>.']),
     ('The text of a site is too small or too large', 'Each site has its own text size, on top of the text size of your phone.', ['Open the menu, then <b>Site controls</b>.', 'Tap the minus or the plus next to <b>Text size</b>.']),
     ('A drawing or photo tool shows wrong pixels', 'With Pro, fingerprint noise changes a few canvas pixels, the same few for one site.', ['Open <b>Site controls</b> for that site.', 'Turn off <b>Fingerprint noise</b>, then go back.']),
     ('The app says Update Android System WebView', 'Anonymous Atlas shows pages with Android System WebView. Yours is missing, turned off or too old to be safe.', ['Tap <b>Open Google Play</b> and update Android System WebView (or Android System WebView Beta, Chrome or the provider shown in Settings, WebView check).', 'Tap <b>Check again</b>.']),
     ('This connection is not secure', 'The site\'s certificate did not check out, so the app stopped. It has no one tap bypass.', ['Check the date and time of your phone.', 'Try another network.', 'If it keeps happening, the site is at fault. Do not enter a password.']),
-    ('A download does not start', 'Only secure (https) downloads work. Downloads are off in a private session and while Tor is on.', ['Open the page in a normal tab, with Tor off, and tap the link again.', 'Allow Downloads for the Android download manager if your phone asks.']),
+    ('A download does not start', 'Only secure (https) downloads work. Downloads are off in a private session, in an anonymous session and while Tor is on.', ['Open the page in a normal tab, with Tor off, and tap the link again.', 'Allow Downloads for the Android download manager if your phone asks.']),
+    ('An anonymous session loads nothing', 'The session waits until the Tor Project confirms the connection. Orbot is not running, still connects, or the proxy is not Tor.', ['Open Orbot and wait until it is connected.', 'Go back to the session. It checks again by itself.', 'Look at the steps in <b>Settings</b>, <b>Anonymous session</b>. Pro must be active.']),
     ('The page stopped or went white', 'The page ran out of memory or its WebView process crashed.', ['Pull down, or open the menu and tap <b>Reload</b>.', 'Close other tabs. You can keep 12 tabs, and fewer is lighter.']),
     ('The app opened with no tabs', 'After three crashes in a row, the app starts bare. Your bookmarks are kept.', ['Open your bookmarks from the home page or from the menu.', 'Report the crash with the steps that led to it.']),
     ('Pro says Off after I paid', 'Play can take a minute to confirm a payment, or you are on a different Google account.', ['Tap <b>Settings</b>, then <b>Pro</b>, then <b>Restore purchase</b>.', 'Check that the Google account in Google Play is the one that paid.']),
@@ -317,8 +328,8 @@ pages['runbook'] = page('runbook', 'Fixes', 'Fixes for Anonymous Atlas: a page t
 q = [
     ('What is the app called?', 'On the phone it is called Anon Web. In Google Play it is called Anonymous Private Web Browser. This guide calls it Anonymous Atlas. It is one app.'),
     ('Is Anonymous Atlas anonymous?', 'No. It reduces tracking and fingerprinting. It does not hide your IP address and it is not Tor. The name is a brand. For strong anonymity use Tor Browser.'),
-    ('Is it free?', 'Yes. It has no ads and no account. Blocking with the built in filter lists, strict mode, site controls, the private session and your own rules are free. <b>Pro</b> is optional: an identity for every site, Tor through Orbot, more filter lists, lists by link, Refresh all, the daily refresh and the search in the lists. The price is on the Pro page in Settings.'),
-    ('What does Pro do?', 'Each site gets an identity of its own: a different phone model, screen size and canvas pixels. The same site always sees the same identity. Different sites see different ones, so they cannot match you. Pro also unlocks Tor through Orbot and the extra parts of the filter lists. Free stays free, and Pro does not make you anonymous.'),
+    ('Is it free?', 'Yes. It has no ads and no account. Blocking with the built in filter lists, strict mode, site controls, the private session and your own rules are free. <b>Pro</b> is optional: an identity for every site, Tor through Orbot, the anonymous session, more filter lists, lists by link, Refresh all, the daily refresh and the search in the lists. The price is on the Pro page in Settings.'),
+    ('What does Pro do?', 'Each site gets an identity of its own: a different phone model, screen size and canvas pixels. The same site always sees the same identity. Different sites see different ones, so they cannot match you. Pro also unlocks Tor through Orbot, the anonymous session and the extra parts of the filter lists. Free stays free, and Pro does not make you anonymous.'),
     ('Can I cancel the subscription?', 'Yes. Open Google Play, then Payments and subscriptions, then Subscriptions. Or tap Manage subscription on the Pro page. The lifetime purchase has nothing to cancel.'),
     ('What does it collect?', 'Nothing. It has no server and no analytics. Everything it keeps is on your phone. Read the <a href="privacy.html">privacy policy</a>.'),
     ('Does the address bar send what I type?', 'No. It finishes addresses from a list inside the app, your bookmarks and your open tabs, all on your phone. Only when you open a page or search does the app send a request. <b>Remember sites I type</b> is off by default.'),
@@ -331,6 +342,7 @@ q = [
     ('What does the blue number mean?', 'It is the number of blocked ads and trackers plus the empty spaces collapsed on this page. Tap it for the report.'),
     ('Why does a page look narrow?', 'Letterboxing shows every page in a common size, so a site cannot read your real screen size. Turn it off for one site in Site controls, or turn on Use the whole window in Strict mode.'),
     ('Does the private session leave no trace?', 'It does not promise that. It runs in its own process, keeps no bookmarks or saved tabs, and the bin or Erase private session removes cookies, storage and cache. Deletion can finish a moment later.'),
+    ('What is the difference between a private and an anonymous session?', 'Both save nothing. A private session is free and does not use Tor, so sites see your IP address. An anonymous session is part of Pro. It loads pages through Tor or not at all, so sites see a Tor address. A site that you sign in to still knows you in both.'),
     ('Does Safe search stop adult pages?', 'No. It asks your search engine to hide adult results. It does not stop anyone from typing an address. <b>Block adult sites</b> blocks the names on a list that the app holds, and no list is complete.'),
     ('Does it have extensions or sync?', 'No. There is no account, so there is no sync.'),
     ('Why are there no passwords saved?', 'Anonymous Atlas stores no form values. Use the Android password manager and passkeys.'),
@@ -343,11 +355,21 @@ pages['faq'] = page('faq', 'Questions', 'Answers about Anonymous Atlas: is it an
 # ---------------------------------------------------------------- report
 rep = card('Before you report', dots(['Update Anonymous Atlas in Google Play. The bug may be fixed.', 'Read <a href="runbook.html">Fixes</a>. Many problems have a one tap answer.', 'Update Android System WebView. Many page problems come from an old one.']))
 rep += card('Report a bug or ask for a feature', f'<p><a class="btn" href="{ISSUES}/new?template=bug_report.yml">Report a bug</a> <a class="btn ghost" href="{ISSUES}/new?template=feature_request.yml">Ask for a feature</a></p><p>Issues on GitHub are public. Crop or cover anything private in a screenshot, and do not paste addresses that you want to keep to yourself. If you would rather not use GitHub, write to <a href="mailto:support@zanoski.com">support@zanoski.com</a>.</p>')
-rep += card('What to include', dots(['The app version: Settings, then About Anonymous Atlas.', 'The WebView version: Settings, then WebView check.', 'Your phone model and Android version.', 'The screen, and the site if one page looks wrong.', 'If the problem is about blocking: the filter lists that you took out or loaded, and whether Pro is on.', 'What you tapped, what you expected and what happened.']))
+rep += card('What to include', dots(['The app version: Settings, then About Anonymous Atlas.', 'The WebView version: Settings, then WebView check.', 'Your phone model and Android version.', 'The screen, and the site if one page looks wrong.', 'If the problem is about blocking: the filter lists that you took out or loaded, and whether Pro is on.', 'What you tapped, what you expected and what happened.', 'The debug bundle, if you want: Settings, Help, Share debug bundle. It holds no sites and no searches.']))
 pages['report'] = page('report', 'Report a bug', 'How to report a bug or ask for a feature in Anonymous Atlas, and what to include.', 'report', 'Report a bug', 'Tell us what happened. A few details help us find the cause.', rep)
 
 # ---------------------------------------------------------------- changelog
-cl = card('1.36', '<p>The main things since 1.2.</p>' + dots([
+cl = card('1.43', '<p>The main things since 1.36. Google Play can take some days to offer it to you.</p>' + dots([
+    'A new light look in blue and white, and shorter rows in Settings',
+    'Anonymous session (Pro): every page through Tor, or none. It saves nothing',
+    'The private session saves nothing and never uses Tor, also when the Tor switch is on',
+    'With the Tor switch on, a page waits when Tor is not ready. Nothing goes out directly',
+    'Filter lists can run script rules too, for fewer ads and forced waits',
+    'How it works: a moving picture of what happens to a page',
+    'Share debug bundle in Help: one file for a bug report, with no sites and no searches',
+    'Safe search and Adult sites are two rows now',
+    'Fixed: downloads behind a login, a bad picture that blocked a page, and the cookie notice choice']), 'v1-43')
+cl += card('1.36', '<p>The main things since 1.2.</p>' + dots([
     'The bottom bar is gone. Tabs, Bookmarks, Private session and Settings are in the menu (three dots)',
     'The address bar finishes what you type, using only your phone. It has its own page in Settings',
     'Filters: choose your filter lists, take them out and put them back, refresh one by hand, add your own rules, and see what a page blocked. Pro adds more lists, lists by link, Refresh all, the daily refresh and the search in the lists',
@@ -390,21 +412,23 @@ pv += card('What stays on your phone', '<p>These things stay on your phone and n
     'your own block and allow rules, and the filter lists that you load',
     'a local secret that the app uses to make a different small change for each site',
     'a count of what the app has blocked',
-    'a sealed copy of the answer from Google Play about your purchase']) + '<p>The app seals the bookmarks, the tab addresses, your rules and the secret with the Android Keystore. The app turns Android backup off, so none of this goes to a cloud backup or a new phone.</p><p>The private session keeps no bookmarks and no tab addresses. It uses a new secret every time. When you destroy it, the app removes its cookies, storage and cache.</p><p>The app does not keep a history of pages.</p>')
+    'a sealed copy of the answer from Google Play about your purchase',
+    'after a crash, the time, the type of the error and the lines of code, with no address and no text of yours']) + '<p>The app seals the bookmarks, the tab addresses, your rules and the secret with the Android Keystore. The app turns Android backup off, so none of this goes to a cloud backup or a new phone.</p><p>The private session keeps no bookmarks and no tab addresses. It uses a new secret every time. When you destroy it, the app removes its cookies, storage and cache. The anonymous session works in the same way and has its own separate data.</p><p>The app does not keep a history of pages.</p>')
+pv += card('The debug bundle', '<p>In Settings, Help, <b>Share debug bundle</b> makes one text file for a bug report. It holds the app version, the phone model, the Android version, the language, the screen size, your settings as on, off or a number, the permissions, the last events of the app and how it last stopped. It holds no sites, searches, bookmarks or addresses. The app sends it nowhere. Your phone asks where to share it, and only you can send it.</p>', 'bundle')
 pv += card('What the address bar uses', '<p>The address bar can finish what you type. All of this happens on your phone. The app sends nothing while you type. It looks in a list of popular sites that is part of the app, in your bookmarks and in your open tabs. It reads the country code of your mobile network and SIM card, and the languages of your phone, only to put the sites of your country first. This needs no permission, and it does not leave your phone.</p><p><b>Remember sites I type</b> is off until you turn it on. When it is on, the app keeps the names of the sites that you open from the address bar and how often, 200 at most, sealed on your phone. It never keeps the page, the time or your searches, and a private session adds nothing. You can forget one site or all of them. When you turn it off, the app erases the list. You control all of this in Settings, then Address bar.</p>', 'typing')
 pv += card('Who the app talks to', '<p>Anon Web talks to these places, and to nobody else:</p>' + dots([
     '<b>The sites that you open.</b> It sends your requests to those sites like any browser. They see your IP address.',
     '<b>The search engine that you pick</b>, when you search. The app has no deal with any search engine.',
     '<b>The makers of filter lists</b>, when a list is loaded or refreshed. The next part explains it.',
     '<b>Google Play</b>, for a purchase, for app updates and for the rating card.',
-    '<b>check.torproject.org</b>, when you tap <b>Check the connection</b> on the Tor page.']) + '<p>The app shows pages with <b>Android System WebView</b>, a Google component that Google Play updates. Two things in it are outside our control:</p>' + dots([
+    '<b>check.torproject.org</b>, through your Tor proxy only: when you tap <b>Check the connection</b> on the Tor page, and by itself while an anonymous session is open.']) + '<p>The app shows pages with <b>Android System WebView</b>, a Google component that Google Play updates. Two things in it are outside our control:</p>' + dots([
     '<b>Google Safe Browsing</b> checks pages against a list of harmful pages. Google can see which pages are checked. The app has it on by default. Turn it off in Settings, then Safe Browsing.',
     '<b>WebView usage statistics and crash reports.</b> Android System WebView sends these to Google only for people who share usage and diagnostics with Google in Android settings. Google says they contain system information, feature usage, performance and memory use, and no web addresses, and that each report carries a random token that is not shared between apps. The app turns the usage statistics off for itself. It cannot turn the crash reports off.']), 'talks')
 pv += card('Filter lists', '<p>The built in filter lists are part of the app and need no download. The app downloads a list only in these cases:</p>' + dots([
     'You refresh a list by hand.',
     'You load another list, or a list by your own link (Pro).',
     'You turn on the daily refresh (Pro). It is off until you turn it on, and you choose the network it may use.']) + '<p>The app then asks the server of the maker of each list for the file. That server sees your IP address, the name of the list and the words AnonWeb-lists, which every copy of the app sends. The app sends nothing about you and nothing about the pages that you open. In Settings, Filters, Filter lists, tap a list to see the server that it comes from. When Tor is on, these requests go through Tor. Each server works under the privacy policy of its owner.</p>', 'lists')
-pv += card('Tor through Orbot', '<p>This part is optional and belongs to Pro. When you turn it on, the app sends page traffic to a Tor proxy that runs on your own phone (Orbot or a similar app). The app does not run Tor itself and sees no traffic that Orbot carries. When you tap <b>Check the connection</b>, the app asks check.torproject.org one question through that proxy. It does not send that question at any other time.</p>')
+pv += card('Tor through Orbot', '<p>This part is optional and belongs to Pro. When you turn it on, the app sends page traffic to a Tor proxy that runs on your own phone (Orbot or a similar app). The app does not run Tor itself and sees no traffic that Orbot carries. The app can ask check.torproject.org one question through that proxy: does this connection come from Tor? The answer names the address that the site sees.</p><p>The app sends that question in two cases. The first is when you tap <b>Check the connection</b>. The second is the anonymous session, which is part of Pro from version 1.43. It asks by itself before it loads a page, and asks again when it cannot be sure of the proxy, for example after Orbot stopped or after a long pause. No page loads there until the answer is yes. The question says nothing about you or your pages, and it never goes out without the proxy.</p>')
 pv += card('Permissions', '<p>Here is every permission that Anon Web has, and why.</p>' + dots([
     '<b>Internet.</b> To load the pages that you open and the filter lists that you ask for.',
     '<b>Network state.</b> To know if the phone is online. It comes with the Google Play library.',
@@ -413,9 +437,9 @@ pv += card('Payments', '<p>Pro is optional. You can take it as a monthly subscri
 pv += card('This guide', '<p>This guide uses no cookies, no analytics and no outside fonts or scripts. GitHub Pages hosts it. GitHub Pages keeps short server logs to run and protect the service. It handles these logs under its own privacy policy.</p>')
 pv += card('Children', '<p>Anon Web is for people 18 and over. It is not directed at children. It collects no personal data from anyone, of any age.</p>')
 pv += card('Delete your data', '<p>Everything that Anon Web keeps is on your phone. If you clear the app\'s storage in Android settings, this removes all of it. If you uninstall the app, this also removes all of it. Files that you downloaded stay in your Downloads folder until you delete them. There is nothing on our side to delete.</p>')
-pv += card('Changes', '<p>If this policy changes, we will post the new version on this page with a new effective date. On 22 December 2026 we named the filter list servers, the address bar and every permission.</p>')
+pv += card('Changes', '<p>If this policy changes, we will post the new version on this page with a new effective date. On 29 December 2026 we added the anonymous session, its Tor check and the debug bundle. On 22 December 2026 we named the filter list servers, the address bar and every permission.</p>')
 pv += card('Contact', '<p>Zanoshky, Marko Zanoski. Questions about privacy: support@zanoski.com (<a href="mailto:support@zanoski.com">write an email</a>)</p>')
-pages['privacy'] = page('privacy', 'Privacy policy', 'The privacy policy of Anonymous Private Web Browser (Anon Web) by Zanoshky. No data about you is collected or shared. Every permission and every server the app talks to is named.', 'privacy', 'Privacy policy', 'Anon Web collects no data about you and shares none. It has no server of its own.', pv, '\n<p class="lede">Effective 22 December 2026</p>')
+pages['privacy'] = page('privacy', 'Privacy policy', 'The privacy policy of Anonymous Private Web Browser (Anon Web) by Zanoshky. No data about you is collected or shared. Every permission and every server the app talks to is named.', 'privacy', 'Privacy policy', 'Anon Web collects no data about you and shares none. It has no server of its own.', pv, '\n<p class="lede">Effective 29 December 2026</p>')
 
 # ---------------------------------------------------------------- terms
 tm = card('Who makes it', '<p>Marko Zanoski (developer name Zanoshky) makes the Android app Anonymous Private Web Browser, called Anon Web on your phone and Anonymous Atlas in this guide. You can write to support@zanoski.com.</p>')
