@@ -81,6 +81,9 @@
 <section class="card" id="a-download-does-not-start" aria-labelledby="a-download-does-not-start-h"><h2 id="a-download-does-not-start-h">A download does not start</h2>
 <p><b>Why:</b> Only secure (https) downloads work. Downloads are off in a private session, in an anonymous session and while Tor is on.</p><ol class="steps"><li>Open the page in a normal tab, with Tor off, and tap the link again.</li><li>Allow Downloads for the Android download manager if your phone asks.</li></ol>
 </section>
+<section class="card" id="no-page-opens-after-i-stopped-orbot" aria-labelledby="no-page-opens-after-i-stopped-orbot-h"><h2 id="no-page-opens-after-i-stopped-orbot-h">No page opens after I stopped Orbot</h2>
+<p><b>Why:</b> The Tor switch in the app is still on. Pages wait, so that nothing goes out without Tor.</p><ol class="steps"><li>Tap <b>Turn Tor off</b> on the screen that says <b>Tor is not answering</b>. The page then loads without Tor.</li><li>Or start Orbot and go back to the app. The page loads by itself.</li></ol>
+</section>
 <section class="card" id="an-anonymous-session-loads-nothing" aria-labelledby="an-anonymous-session-loads-nothing-h"><h2 id="an-anonymous-session-loads-nothing-h">An anonymous session loads nothing</h2>
 <p><b>Why:</b> The session waits until the Tor Project confirms the connection. Orbot is not running, still connects, or the proxy is not Tor.</p><ol class="steps"><li>Open Orbot and wait until it is connected.</li><li>Go back to the session. It checks again by itself.</li><li>Look at the steps in <b>Settings</b>, <b>Anonymous session</b>. Pro must be active.</li></ol>
 </section>

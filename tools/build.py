@@ -316,6 +316,7 @@ fixes = [
     ('The app says Update Android System WebView', 'Anonymous Atlas shows pages with Android System WebView. Yours is missing, turned off or too old to be safe.', ['Tap <b>Open Google Play</b> and update Android System WebView (or Android System WebView Beta, Chrome or the provider shown in Settings, WebView check).', 'Tap <b>Check again</b>.']),
     ('This connection is not secure', 'The site\'s certificate did not check out, so the app stopped. It has no one tap bypass.', ['Check the date and time of your phone.', 'Try another network.', 'If it keeps happening, the site is at fault. Do not enter a password.']),
     ('A download does not start', 'Only secure (https) downloads work. Downloads are off in a private session, in an anonymous session and while Tor is on.', ['Open the page in a normal tab, with Tor off, and tap the link again.', 'Allow Downloads for the Android download manager if your phone asks.']),
+    ('No page opens after I stopped Orbot', 'The Tor switch in the app is still on. Pages wait, so that nothing goes out without Tor.', ['Tap <b>Turn Tor off</b> on the screen that says <b>Tor is not answering</b>. The page then loads without Tor.', 'Or start Orbot and go back to the app. The page loads by itself.']),
     ('An anonymous session loads nothing', 'The session waits until the Tor Project confirms the connection. Orbot is not running, still connects, or the proxy is not Tor.', ['Open Orbot and wait until it is connected.', 'Go back to the session. It checks again by itself.', 'Look at the steps in <b>Settings</b>, <b>Anonymous session</b>. Pro must be active.']),
     ('The page stopped or went white', 'The page ran out of memory or its WebView process crashed.', ['Pull down, or open the menu and tap <b>Reload</b>.', 'Close other tabs. You can keep 12 tabs, and fewer is lighter.']),
     ('The app opened with no tabs', 'After three crashes in a row, the app starts bare. Your bookmarks are kept.', ['Open your bookmarks from the home page or from the menu.', 'Report the crash with the steps that led to it.']),
@@ -361,12 +362,14 @@ rep += card('What to include', dots(['The app version: Settings, then About Anon
 pages['report'] = page('report', 'Report a bug', 'How to report a bug or ask for a feature in Anonymous Atlas, and what to include.', 'report', 'Report a bug', 'Tell us what happened. A few details help us find the cause.', rep)
 
 # ---------------------------------------------------------------- changelog
-cl = card('1.46', '<p>The main things since 1.43. Google Play can take some days to offer it to you.</p>' + dots([
+cl = card('1.47', '<p>The main things since 1.43. Google Play can take some days to offer it to you.</p>' + dots([
     'Settings, Adult sites: say once that you are 18 or older, and the app answers the age question for you. Off until you turn it on',
     'More cookie notices are answered with only essential cookies, also in French, Spanish, Italian, Dutch, Polish and Portuguese',
     'Cookie notices at the end of long pages are found',
     'Fewer ads and forced waits around videos',
-    'Empty ad sections close up on more pages']), 'v1-46')
+    'Empty ad sections close up on more pages',
+    'Fixed: the last row of menus lay under the three buttons on Android 10',
+    'Fixed: when Orbot stops, a clear screen says so and lets you turn Tor off']), 'v1-47')
 cl += card('1.43', '<p>The main things since 1.36.</p>' + dots([
     'A new light look in blue and white, and shorter rows in Settings',
     'Anonymous session (Pro): every page through Tor, or none. It saves nothing',
