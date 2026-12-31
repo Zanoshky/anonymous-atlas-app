@@ -362,7 +362,9 @@ rep += card('What to include', dots(['The app version: Settings, then About Anon
 pages['report'] = page('report', 'Report a bug', 'How to report a bug or ask for a feature in Anonymous Atlas, and what to include.', 'report', 'Report a bug', 'Tell us what happened. A few details help us find the cause.', rep)
 
 # ---------------------------------------------------------------- changelog
-cl = card('1.49', '<p>Google Play can take some days to offer it to you.</p>' + dots([
+cl = card('1.50', '<p>Google Play can take some days to offer it to you.</p>' + dots([
+    'The app prepares itself in the background, so it can open faster']), 'v1-50')
+cl += card('1.49', dots([
     'Fixed: in the light look, a white strip showed beside a full screen video on the camera side of the phone, on Android 11 to 14. The video uses the whole screen now',
     'Fixed: on Android 10, the icons in the status bar stayed white after a full screen video in the light look']), 'v1-49')
 cl += card('1.48', dots([
