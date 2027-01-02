@@ -367,7 +367,10 @@ rep += card('What to include', dots(['The app version: Settings, then About Anon
 pages['report'] = page('report', 'Report a bug', 'How to report a bug or ask for a feature in Anonymous Atlas, and what to include.', 'report', 'Report a bug', 'Tell us what happened. A few details help us find the cause.', rep)
 
 # ---------------------------------------------------------------- changelog
-cl = card('1.51', '<p>Released 2027-01-02. Google Play can take some days to offer it to you.</p>' + dots([
+cl = card('1.52', '<p>Released 2027-01-02. Google Play can take some days to offer it to you.</p>' + dots([
+    'Changing the language now shows on every open screen at once, also on Xiaomi phones with Android 14',
+    'Full screen video no longer shows a dark dot under the camera hole, and nothing is drawn over the video']), 'v1-52')
+cl += card('1.51', '<p>Released 2027-01-02. Google Play can take some days to offer it to you.</p>' + dots([
     'New: French. Choose it in Settings, Language, or let the app follow the phone',
     'New: save your settings to a text file and load them again (Settings, Help). The file holds no history, cookies, bookmarks or passwords',
     'New: a lock for private sessions, anonymous sessions and bookmarks, with your fingerprint or screen lock. It is off until you turn it on (Settings, Privacy)',
